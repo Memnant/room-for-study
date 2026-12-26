@@ -141,7 +141,7 @@ def read_room(sheet, name, idx, strings, styles):
     for addr in cells:
         if re.fullmatch(r"[BC]\d+", addr) and int(addr[1:]) >= 24 and (value(addr) or paint(addr)):
             raise ValueError(f"{name}: extra rows below the supported legend")
-    return dict(name=name, dates=[d.isoformat() for d in dates], legend=legend, slots=slots)
+    return dict(name=name, demo=value("C3") == "虚构样表", dates=[d.isoformat() for d in dates], legend=legend, slots=slots)
 
 
 def inspect_book(book):
@@ -181,3 +181,118 @@ def inspect_book(book):
 
 def extract(book, source):
     return inspect_book(book)
+
+
+REASONS = {
+    "agreed": "两次判断一致", "unclear": "原文未给出确定安排", "disagree": "模型两次判断有分歧",
+    "invalid": "模型输出不完整", "missing": "原格没有填色", "unsupported": "不支持这种填色",
+    "unknown": "本表图例没有这种填色", "conflict": "同色对应多条不同说明"
+}
+
+
+def decision(readings):
+    invalid = ("check", "invalid")
+    if not isinstance(readings, list) or len(readings) != len(KEYS):
+        return invalid
+    answers = []
+    for (prompt, code), answer in zip(KEYS.items(), readings):
+        if (not isinstance(answer, dict) or answer.get("prompt") != prompt or
+                answer.get("stop") != "stop" or not isinstance(answer.get("raw"), str)):
+            return invalid
+        result = code.get(answer["raw"].strip())
+        if not result:
+            return invalid
+        answers.append(result)
+    if len(set(answers)) != 1:
+        return "check", "disagree"
+    return answers[0], "unclear" if answers[0] == "check" else "agreed"
+
+
+def resolve(slot, legend):
+    color = slot["fill"]
+    matching = [e for e in legend if e["fill"] == color]
+    action, refs = "check", [e["id"] for e in matching]
+    if color is None:
+        why = "missing"
+    elif color == "?":
+        why = "unsupported"
+    elif not matching:
+        why = "unknown"
+    elif len({e["text"] for e in matching}) != 1:
+        why = "conflict"
+    else:
+        action, why = matching[0]["action"], matching[0]["reason"]
+    return dict(**slot, refs=refs, action=action, reason=why)
+
+
+def assemble(source, trace):
+    if trace.get("sourceHash") != source["sha256"]:
+        raise ValueError("Trace belongs to a different workbook")
+    expected = [(entry["id"], entry["text"]) for r in source["rooms"] for entry in r["legend"]]
+    predictions = trace["predictions"]
+    if expected != [(p["id"], p["text"]) for p in predictions]:
+        raise ValueError("Trace must cover every legend in source order")
+    rows = {p["id"]: p for p in predictions}
+    review, rooms, cache = 0, [], {}
+    for room in source["rooms"]:
+        legend = []
+        for entry in room["legend"]:
+            p = rows[entry["id"]]
+            readings = p.get("readings")
+            action, why = decision(readings)
+            if (action, why) != (p.get("action"), p.get("reason")):
+                raise ValueError("Label does not follow from readings")
+            if cache.setdefault(entry["text"], readings) != readings:
+                raise ValueError("Identical notices must reuse their readings")
+            legend.append(dict(**entry, readings=readings, action=action, reason=why))
+        slots = [resolve(s, legend) for s in room["slots"]]
+        review += sum(s["action"] == "check" for s in slots)
+        rooms.append(dict(name=room["name"], dates=room["dates"], legend=legend, slots=slots))
+    return dict(version=1, demo=any(r["demo"] for r in source["rooms"]), sha256=source["sha256"], week=source["week"], slots=source["slots"],
+                rooms=rooms, review=review, prompts=KEYS, info=trace["info"])
+
+
+def escaped(value):
+    return re.sub(r"([\\\[\]{}_*!|~" + chr(96) + r"])", r"\\\1", html.escape(value, quote=False))
+
+
+def schedule(data):
+    lines = ["# 自习室时段表 / Room for Study", "",
+             ("虚构样表。 " if data["demo"] else "") + "请以现场公告为准。不提供实时余座或预约服务。",
+             "", f"周一 {data['week']} · 共 {data['slots']} 个时段 · {data['review']} 个待确认",
+             "", "来源工作簿 SHA-256 " + data["sha256"], ""]
+    for idx, room in enumerate(data["rooms"], 1):
+        lines.extend([f"## {escaped(room['name'])}", ""])
+        for day, date in enumerate(room["dates"]):
+            lines.extend([f"### {date} 周{'一二三四五'[day]}", ""])
+            for slot in room["slots"]:
+                if slot["day"] != day:
+                    continue
+                hr, ref = slot["hour"], slot["cell"]
+                refs = "、".join(s.split(":")[1] for s in slot["refs"]) or "无"
+                lines.append(f"- {hr:02d}:00–{hr+1:02d}:00 · {NAMES[slot['action']]} · "
+                             f"S{idx}!{ref} · 本表图例 {refs} · {REASONS[slot['reason']]}")
+            lines.append("")
+        lines.extend(["### 本表说明原文", ""])
+        for entry in room["legend"]:
+            lines.append(f"- {entry['swatch']} → {entry['cell']} · {escaped(entry['text'])} "
+                         f"（模型建议 {NAMES[entry['action']]}，{REASONS[entry['reason']]}）")
+        lines.extend(["", "若同色说明冲突，时段表统一标为待确认。请向值班员核实。", ""])
+    return "\n".join(lines)
+
+
+def deliver(book, source, trace, page, data, guide, view):
+    source_data = json.loads(source.read_text(encoding="utf-8"))
+    if inspect_book(book) != source_data:
+        raise ValueError("Source inventory is stale or modified")
+    result = assemble(source_data, json.loads(trace.read_text(encoding="utf-8")))
+    template = page.read_text(encoding="utf-8")
+    if template.count("@@BOARD@@") != 1:
+        raise ValueError("Expected one board container")
+    embedded = json.dumps(result, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
+    files = [(data, json.dumps(result, ensure_ascii=False, indent=2)+"\n"),
+             (guide, schedule(result)), (view, template.replace("@@BOARD@@", embedded))]
+    for target, text in files:
+        with Path(target).open("x", encoding="utf-8", newline="\n") as stream:
+            stream.write(text)
+    return dict(slots=result["slots"], review=result["review"], rooms=len(result["rooms"]))

@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>空教室 · Room for Study</title>
+<style>
+:root{color-scheme:light;--ink:#162539;--quiet:#4a5b70;--hair:#d3dce4;--paper:#f3f6f9;--blue:#1749d2;--cyan:#c7f3ec;--amber:#ffda68;--walk:#d7f5eb;--book:#e2ebff;--closed:#f0f2f5;--check:#fff0c6;--unit:clamp(14px,1vw,17px);font:var(--unit)/1.45 "Segoe UI","Microsoft YaHei",system-ui,sans-serif;color:var(--ink);background:var(--paper);font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,figure{margin:0}
+button,select{font:inherit;color:inherit;cursor:pointer;min-height:38px}
+button{border:1px solid var(--hair);border-radius:9px;background:white;padding:7px 13px;font-weight:650;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+button:hover,select:hover{border-color:var(--blue)}
+:focus-visible{outline:3px solid #a03800;outline-offset:3px;position:relative;z-index:3}
+a{color:var(--blue)}
+svg{display:block;flex-shrink:0}
+[hidden]{display:none!important}
+.skip{position:fixed;top:-6rem;left:20px;z-index:6;padding:12px;background:white}
+.skip:focus{top:10px}
+main,header,footer{margin:auto;width:min(1240px,94vw)}
+header,header nav,.brand,.row,.tools,.actions,.mode,.line,.inline,.heading,footer{display:flex;align-items:center}
+header,.row,.tools,.heading,footer{justify-content:space-between}
+header{min-height:82px;gap:12px}
+header nav,.brand,.line,.actions,.inline{gap:10px}
+h1{font-size:1.56rem;letter-spacing:.02em;line-height:1.12}
+.sub{font-size:.76rem;letter-spacing:.135em;font-weight:700;text-transform:uppercase;color:var(--quiet)}
+.tag{font-size:.85rem;border:1px solid #aebfda;color:#2a446a;border-radius:6px;font-weight:600;padding:3px 7px}
+.week{padding:5px 8px 5px 14px;border-left:1px solid #c2cdda;margin-left:10px;color:var(--quiet);font-weight:600}
+.hero{display:grid;grid-template-columns:1.03fr 1fr;border-radius:18px;background:#132c52;color:white;overflow:hidden}
+.query,.answer{padding:clamp(20px,2vw,32px);display:flex;flex-direction:column;justify-content:center;gap:14px}
+.hero h2{font-size:1.38rem;font-weight:650}
+.query .line{flex-wrap:wrap;gap:16px}
+.query label{display:flex;flex-direction:column;gap:4px;color:#dbe4fa;font-size:.9rem;flex:1;min-width:96px}
+.query label:first-child{flex:1.45}
+select{border-radius:8px;border:1px solid #a0b5d5;background:#fff;color:var(--ink);font-size:1.1rem;font-weight:680;padding:6px 8px;min-height:42px}
+.answer{background:#1649d2;position:relative;gap:5px;isolation:isolate}
+.answer>.emblem{position:absolute;right:4%;top:10%;height:85%;max-width:34%;opacity:.16;z-index:-1}
+.answer .kicker{color:#f3f7ff;letter-spacing:.03em;display:flex;align-items:center;gap:8px;font-weight:650}
+#result{font-size:clamp(26px,2.5vw,40px);font-weight:760;letter-spacing:.01em;line-height:1.36;overflow-wrap:anywhere}
+#exp{color:white;font-size:.97rem}
+.tools{gap:12px;margin:21px 0 13px;flex-wrap:wrap}
+.tools h2,.heading h2{font-size:1.17rem}
+.tools p,.muted,.hint{color:var(--quiet);font-size:.92rem}
+.tools .line{gap:14px;flex-wrap:wrap}
+.mode{padding:3px;background:#e2e7ee;border-radius:10px;flex-wrap:wrap;max-width:100%}
+.mode button{padding:5px 13px;background:transparent;border:1px solid transparent;min-height:33px;color:#405068;font-size:.94rem}
+.mode button[aria-pressed=true]{background:white;border-color:#ccd4df;color:var(--ink);box-shadow:0 1px 3px #152e4c12}
+.mode button:hover{border-color:#93a5bd}
+.boards{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(475px,100%),1fr))}
+article,.panel{background:white;border:1px solid var(--hair);border-radius:15px;min-width:0;padding:17px 17px 13px}
+article .heading{padding:0 3px 6px;gap:12px}
+.heading h3{font-size:1.36rem;letter-spacing:.02em;overflow-wrap:anywhere}
+.sheet{font:600 .85rem/1.3 Consolas,monospace;letter-spacing:.08em;color:var(--quiet)}
+.badge{padding:5px 10px;display:flex;align-items:center;gap:6px;border-radius:7px;background:var(--closed);font-weight:700;font-size:.96rem}
+.walk{background:var(--walk);color:#074e3d}
+.book{background:var(--book);color:#173d89}
+.closed{background:var(--closed);color:#465164}
+.check{background:var(--check);color:#664004}
+table{width:100%;border-spacing:4px;table-layout:fixed}
+td,th{padding:0;text-align:center}
+th{height:1.75rem;font-size:.94rem;color:var(--quiet);font-weight:600}
+th:first-child{width:12%;text-align:left}
+th.hot{background:var(--ink);color:white;border-radius:5px;text-align:center}
+.cell{width:100%;height:clamp(32px,2.5vw,44px);min-height:0;border:0;border-radius:6px;font-size:.95rem;font-weight:650;line-height:1.14;gap:5px;padding:2px;position:relative}
+.cell svg{width:1.15rem;height:1.15rem}
+.cell.picked{box-shadow:inset 0 0 0 2.4px var(--ink);font-weight:800}
+.cell.touched:after{content:"";position:absolute;top:2px;right:2px;border:4px solid transparent;border-top-color:currentColor;border-right-color:currentColor}
+.cell:hover{outline:2px solid var(--blue);outline-offset:0}
+.cell:focus-visible{outline-offset:0}
+.cite{display:flex;gap:8px;align-items:flex-start;border-top:1px solid var(--hair);margin-top:9px;padding:12px 4px 0;line-height:1.55;font-size:.96rem}
+.cite button{flex-shrink:0;padding:4px 7px;min-height:26px;border-radius:6px;background:#eef3ff;color:#143b9c;border:0;font:700 .9rem/1.4 Consolas,monospace}
+.cite p{overflow-wrap:anywhere}
+#guide{margin:10px 0 0;padding:9px 12px;border:1px solid #b7c4de;background:white;border-radius:8px}
+body[data-mode="raw"] .cell,body[data-mode="gray"] .cell{background:var(--original);border:1px solid #1a213222}
+body[data-mode="gray"] .cell{filter:grayscale(1)}
+body[data-mode="raw"] .cell>*,body[data-mode="gray"] .cell>*{visibility:hidden}
+body[data-mode="mono"] .cell,body[data-mode="mono"] .badge{background:white;color:black;outline:1px solid #979797}
+body[data-mode="mono"] .cell:focus-visible{outline:3px solid #000}
+body[data-mode="mono"] .cell.closed{text-decoration:line-through}
+body[data-mode="mono"] .cell.check{outline:1px dashed #111}
+body[data-mode="mono"] .cell.walk{background:#ededed}
+body[data-mode="mono"] header svg{filter:grayscale(1)}
+body[data-mode="mono"] .panel,body[data-mode="mono"] header,body[data-mode="mono"] footer,body[data-mode="mono"] .tools{filter:grayscale(1)}
+body[data-mode="mono"] .hero,body[data-mode="mono"] .answer{background:#171717}
+body[data-mode="mono"] .answer{border-left:1px solid #aaa}
+body[data-mode="mono"] .cite button{color:#111;background:#eee}
+.panel{margin-top:18px;padding:20px 21px}
+.eyebrow{font:650 .87rem Consolas,monospace;letter-spacing:.035em;color:var(--blue)}
+.panel .heading{gap:10px;flex-wrap:wrap}
+.issueList{display:flex;gap:10px;flex-wrap:wrap;margin-top:13px}
+.issueList button{font-size:.96rem;flex-wrap:wrap}
+.num{display:inline-flex;justify-content:center;align-items:center;min-width:24px;height:24px;border-radius:6px;background:var(--ink);color:white;padding:0 6px}
+.printNote{display:none}
+footer{color:var(--quiet);font-size:.92rem;gap:16px;margin-top:17px;margin-bottom:28px;flex-wrap:wrap}
+footer button{border:0;background:transparent;color:var(--blue);min-height:30px;padding:4px 0}
+dialog{color:var(--ink);width:min(590px,94vw);padding:0;border:0;border-radius:18px;box-shadow:0 20px 90px #05173244;max-height:92dvh}
+dialog::backdrop{background:rgba(14,29,51,.48)}
+.dhead{padding:20px 24px 15px;border-bottom:1px solid var(--hair);gap:12px}
+.dhead h2{font-size:1.37rem;overflow-wrap:anywhere}
+.dbody{padding:20px 24px 24px;display:grid;gap:15px;overflow-wrap:anywhere}
+.dbody h3{font-size:1.12rem}
+.dbody p{line-height:1.6}
+.plaque{padding:13px 16px;display:grid;gap:6px;background:#f2f5fa;border-radius:10px}
+.plaque p{font-size:1.1rem;font-weight:680}
+.swatch{width:20px;height:20px;border:1px solid #1625394d;border-radius:4px;display:inline-block}
+code{font:normal .91rem/1.45 Consolas,monospace;white-space:normal;overflow-wrap:anywhere}
+.actions{flex-wrap:wrap}
+.actions button.primary{background:var(--ink);color:white;border-color:var(--ink)}
+.dbody hr{border:0;border-top:1px solid var(--hair);width:100%;margin:0}
+.dbody .details{display:grid;gap:8px}
+.dbody .details button{justify-content:flex-start;width:100%}
+#reset{color:var(--blue)}
+#editNote{margin-top:14px;padding:10px 13px;background:#f1f6ff;border-radius:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:1060px){
+.hero{grid-template-columns:1.1fr 1fr}
+.query .line{gap:8px}
+.query label{min-width:74px}
+.week{display:none}
+.cell{gap:3px;font-size:.88rem}
+}
+@media(max-width:830px){
+main,header,footer{width:min(620px,94vw)}
+.hero{grid-template-columns:1fr}
+.query,.answer{padding:17px 20px}
+.hero h2{font-size:1.25rem}
+header{min-height:73px}
+h1{font-size:1.35rem}
+.sub{font-size:.7rem}
+.tools{margin-top:17px}
+.tools .line{gap:7px}
+}
+@media(max-width:540px){
+article{padding:13px 8px 10px}
+article .heading{padding:0 5px 5px}
+.heading h3{font-size:1.2rem}
+.badge{font-size:.85rem;padding:5px 7px}
+header nav{gap:5px}
+header nav button{padding:6px 9px}
+#print span,.tools h2{display:none}
+table{border-spacing:3px}
+.cell{flex-direction:column;gap:1px;height:42px;font-size:.87rem}
+.cell svg{width:15px;height:15px}
+th{font-size:.8rem}
+th:first-child{width:13%}
+.line{gap:7px}
+.mode{width:100%}
+.mode button{padding:6px 4px;flex:1;font-size:.86rem}
+.query,.answer{padding:14px 15px}
+.query label{min-width:0}
+.query label:first-child{flex:1.52}
+select{font-size:.96rem;padding:6px 3px;width:100%}
+.panel{padding:15px}
+.cite{font-size:.9rem}
+.dhead,.dbody{padding:16px}
+.issueList{gap:7px}
+.issueList button{padding:6px 9px}
+header .brand{gap:8px}
+header .brand>svg{width:35px;height:35px}
+body[lang="en"] .cell{font-size:.74rem}
+}
+@media(max-width:470px){.tag{font-size:.75rem;padding:2px 4px}body[lang="en"] h1{font-size:1.1rem}body[lang="en"] .sub{display:none}}
+@media(max-width:360px){.sub{display:none}h1{font-size:1.15rem}.cell{font-size:.72rem}.mode button{font-size:.8rem}.query label:first-child{flex:1.4}}
+@media (forced-colors:active){
+.cell{border:1px solid ButtonText}
+.cell.picked{border:3px solid Highlight}
+.cell>*{visibility:visible!important}
+}
+@media print{
+@page{size:A4 landscape;margin:10mm}
+:root{font-size:11pt;background:white}
+body,main,header,footer{width:100%;max-width:none;margin:0}
+header{min-height:12mm}
+nav,.mode,.tools,.query,.emblem,.panel,.sub,#guide,footer button,.skip,dialog{display:none!important}
+header nav{display:none}
+.week,.printNote{display:block!important}
+.hero,.answer,article{background:white!important;border:0!important;color:black!important;padding:0}
+.hero{display:block}
+.answer{gap:4px;display:flex;flex-direction:row;justify-content:flex-start;align-items:center;gap:16px;margin:3mm 0 4mm}
+.answer *{color:black!important}
+#result{font-size:16pt}
+.boards{grid-template-columns:1fr 1fr;gap:5mm}
+article{break-inside:avoid}
+.cell,.badge,.cite button,th{border:1px solid #777!important;background:white!important;color:black!important;filter:none!important;box-shadow:none!important}
+.cell{height:10mm;font-size:10pt;min-height:0;flex-direction:row}
+.cell>*{visibility:visible!important}
+th.hot,.cell.picked{border:2px solid black!important}
+th{font-size:9pt}
+.printNote{margin-top:3mm}
+footer{margin-top:2mm;font-size:9pt}
+*{box-shadow:none!important}
+}
+</style>
+</head>
+<body data-mode="words" lang="zh-Hans">
+<a id="skip" class="skip" href="#boards">跳到时段表</a>
+<header>
+<div class="brand">
+<svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="#1749d2"/><path d="M11 34V10h18v13M7 34h30" fill="none" stroke="white" stroke-width="2.6" stroke-linejoin="round"/><path d="m14 11 11 4v19H14z" fill="#fff"/><circle cx="21.7" cy="25" r="1.6" fill="#1649d2"/><path d="m27 26 3 3 7-8" fill="none" stroke="#a2ffcc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div><h1 id="title">空教室</h1><div class="sub" id="subtitle">Room for Study</div></div>
+<div id="week" class="week"></div><span id="sample" class="tag"></span>
+</div>
+<nav><button id="language">English</button><button id="print"></button></nav>
+</header>
+<main>
+<section class="hero" aria-labelledby="question">
+<div class="query"><h2 id="question"></h2><div class="line">
+<label><span id="dayLab"></span><select id="day"></select></label>
+<label><span id="hourLab"></span><select id="hour"></select></label>
+<label><span id="lengthLab"></span><select id="length"></select></label>
+</div></div>
+<div class="answer" role="status" aria-live="polite" aria-atomic="true">
+<svg class="emblem" viewBox="0 0 140 120" aria-hidden="true"><g stroke="white" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 105V15h67v43M4 105h122M27 17l38 14v74H27zm26 48v5m23 5 13 13 39-46"/></g></svg>
+<div id="summary" class="kicker"></div>
+<p id="result"></p>
+<p id="exp"></p>
+</div>
+</section>
+<section aria-labelledby="boardTitle">
+<div class="tools">
+<div class="line"><h2 id="boardTitle"></h2><p id="boardHint"></p></div>
+<div class="mode" role="group" id="modes"><button data-mode="words"></button><button data-mode="raw"></button><button data-mode="gray"></button><button data-mode="mono"></button></div>
+</div>
+<div class="boards" id="boards" tabindex="-1"></div>
+<p id="guide" hidden></p>
+</section>
+<section class="panel" aria-labelledby="reviewTitle">
+<div class="heading"><h2 id="reviewTitle"></h2><p class="muted" id="reviewHint"></p><button id="reset" hidden></button></div>
+<div class="issueList" id="issues"></div><p id="editNote" hidden></p>
+</section>
+<p class="printNote" id="printNote"></p>
+</main>
+<footer><span id="disclaimer"></span><button id="proof"></button></footer>
+<dialog id="details" aria-labelledby="dialogTitle">
+<div class="row dhead"><div><div class="eyebrow" id="dialogLabel"></div><h2 id="dialogTitle"></h2></div><button id="dismiss" autofocus></button></div>
+<div id="body" class="dbody"></div>
+</dialog>
+<noscript>打开同一目录的 schedule.md 阅读完整文字表。 Open schedule.md for the text schedule.</noscript>
+<script id="board" type="application/json">@@BOARD@@</script>
+
+<script>
+'use strict'
+const board=JSON.parse(document.getElementById('board').textContent)
+const $=id=>document.getElementById(id)
+function el(tag,cls,txt){
+  const node=document.createElement(tag)
+  if(cls) node.className=cls
+  if(txt!==undefined) node.textContent=String(txt)
+  return node
+}
+const paths={
+ walk:'M4 12l5 5L20 6',book:'M5 5h14v15H5zM8 3v5m8-5v5M5 10h14m-9 5h4',
+ closed:'M5 5l14 14M19 5L5 19',check:'M7 8a5 5 0 0 1 10 0c0 3-5 4-5 7M12 19.5h.05',
+ print:'M7 8V3h10v5M6 17H3V8h18v9h-3M7 14h10v7H7zM17 11h.1',
+ arrow:'M4 12h16M13 5l7 7-7 7',down:'M6 9l6 6 6-6',close:'M6 6l12 12M18 6L6 18',
+ clock:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M12 7v5l4 2'
+}
+function icon(name,w=18){
+  const ns='http://www.w3.org/2000/svg'
+  const svg=document.createElementNS(ns,'svg'), p=document.createElementNS(ns,'path')
+  for(const [k,v] of Object.entries({width:w,height:w,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',
+    'stroke-width':name==='walk'||name==='check'?2.8:2,'stroke-linejoin':'round','stroke-linecap':'round','aria-hidden':true}))svg.setAttribute(k,v)
+  p.setAttribute('d',paths[name])
+  svg.append(p)
+  return svg
+}
+const originals=new Map(board.rooms.flatMap(r=>r.legend.map(l=>[l.id,l])))
+const edits=new Map()
+let en=false,mode='words',day=2,hour=14,length=2
+const zh=(a,b)=>en?b:a
+const t=h=>String(h).padStart(2,'0')+':00'
+const weekDay=d=>zh('周'+'一二三四五'[d],['Mon','Tue','Wed','Thu','Fri'][d])
+const date=d=>board.rooms[0].dates[d].slice(5).replace('-','/')
+const label=k=>({walk:zh('直接去','Walk in'),book:zh('须预约','Book'),closed:zh('不开放','Closed'),check:zh('待确认','Check')})[k]
+const why=k=>({
+  agreed:zh('两次判断一致','Both prompts agree'),unclear:zh('原文未定','Unclear notice'),
+  invalid:zh('输出不完整','Invalid reply'),disagree:zh('判断分歧','Disagreement'),
+  conflict:zh('同色冲突','Conflicting key'),unknown:zh('图例未列','Unlisted fill'),
+  missing:zh('空白','No fill'),unsupported:zh('填色不支持','Unsupported fill'),edited:zh('本页已修正','Session edit')
+})[k]
+const action=s=>edits.get(s.refs[0])||s.action
+const reason=s=>edits.has(s.refs[0])?'edited':s.reason
+const notation=s=>t(s.hour)+'–'+t(s.hour+1)
+const interval=()=>weekDay(day)+' '+t(hour)+'–'+t(hour+length)
+function optionList(id,items,value){
+  const sel=$(id)
+  sel.replaceChildren(...items.map(([n,text])=>new Option(text,n,false,n===value)))
+}
+const range=(len,f)=>Array.from({length:len},(_,i)=>f(i))
+function filters(){
+  optionList('day',range(5,i=>[i,weekDay(i)+' · '+date(i)]),day)
+  optionList('hour',range(8,i=>[i+9,t(i+9)]),hour)
+  length=Math.min(length,17-hour)
+  optionList('length',range(17-hour,i=>[i+1,(i+1)+zh(' 小时',' hr')]),length)
+}
+function button(txt,fn,cls){
+  const b=el('button',cls,txt)
+  b.type='button'
+  b.addEventListener('click',fn)
+  return b
+}
+function open(title,sub,nodes){
+  $('dialogTitle').textContent=title
+  $('dialogLabel').textContent=sub
+  $('body').replaceChildren(...nodes)
+  if(!$('details').open) $('details').showModal()
+  $('details').scrollTop=0
+  $('dismiss').focus()
+}
+function evidence(room,slot){
+  const a=action(slot)
+  const banner=el('div','line')
+  const swatch=el('span','swatch')
+  swatch.style.background=slot.fill&&slot.fill!=='?'?slot.fill:'#fff'
+  banner.append(swatch,el('code','',slot.fill||'∅'),el('span','badge '+a,label(a)),el('span','muted',why(reason(slot))))
+  const nodes=[banner]
+  if(!slot.refs.length) nodes.push(el('p','',zh('没有可用的本表图例。请问值班员，勿按相近颜色或其他教室的说明推断。','There is no matching local entry. Ask the desk. Do not borrow a similar color or another room’s key.')))
+  if(slot.reason==='conflict') nodes.push(el('p','',zh('同一张表给了一种颜色多条不同的说明。请先让发布方核实，不能按其中一条放行。','Different notices use the same fill here. Ask the publisher to resolve this first.')))
+  for(const id of slot.refs) {
+    const l=originals.get(id)
+    const box=el('div','plaque')
+    box.append(el('div','eyebrow',room.name+' ! '+l.swatch+' → '+l.cell),el('p','',l.text))
+    for(const [i,key] of Object.keys(board.prompts).entries()){
+      const r=l.readings?.[i]
+      const raw=typeof r?.raw==='string'?r.raw.trim():''
+      const result=r?.prompt===key&&r.stop==='stop'&&Object.hasOwn(board.prompts[key],raw)?board.prompts[key][raw]:null
+      box.append(el('div','muted','Spark · '+key+'  “'+raw+'”  →  '+(result?label(result):why('invalid'))))
+    }
+    nodes.push(box)
+  }
+  if(slot.refs.length && slot.reason!=='conflict') {
+    const ref=slot.refs[0], raw=originals.get(ref)
+    const n=room.slots.filter(s=>s.refs[0]===ref).length
+    const group=el('div','actions')
+    const sel=el('select')
+    sel.id='override'
+    sel.setAttribute('aria-label',zh('按原文复核结果','Reviewed status'))
+    sel.append(new Option(zh('保留原判断','Keep model result'),''))
+    for (const k of ['closed','book','check']) if(k!==raw.action) sel.append(new Option(label(k),k))
+    sel.value=edits.get(ref)||''
+    const apply=button(zh('应用到本表 '+n+' 格','Apply to '+n+' cells'),()=>{
+      if(sel.value) edits.set(ref,sel.value)
+      else edits.delete(ref)
+      $('details').close()
+      render()
+      $('b'+board.rooms.indexOf(room)+'-'+slot.cell).focus({preventScroll:true})
+    },'primary')
+    apply.id='apply'
+    group.append(sel,apply)
+    nodes.push(el('hr'),el('h3','',zh('核对这条图例','Review this notice')),
+      el('p','muted',zh('看过原文后可收紧规则或标为待确认。只改本页和打印结果，刷新即恢复，原始文件保持不变。','Review the notice first. You can flag or restrict entry here. Edits affect this page and print only. Reload to restore the saved result.')),group)
+  }
+  nodes.push(el('p','muted',zh('两次回答来自同一个本地模型，可能一起出错。请以发布方原文为准。','Both replies come from the same model and can be wrong together. Follow the source notice.')))
+  open(room.name+' · '+label(a),slot.cell+'  /  '+weekDay(slot.day)+'  '+date(slot.day)+'  '+notation(slot),nodes)
+}
+function renderRoom(room,i){
+  const shown=room.slots.filter(s=>s.day===day&&s.hour>=hour&&s.hour<hour+length)
+  const issue=shown.find(s=>action(s)!=='walk')
+  const state=issue? action(issue):'walk'
+  const card=el('article')
+  const heading=el('div','heading')
+  const name=el('div','inline')
+  name.append(el('span','sheet','0'+(i+1)),el('h3','',room.name))
+  const badge=el('span','badge '+state)
+  const tag=issue?t(issue.hour)+' '+label(state):length+zh(' 小时均可',' hr walk-in')
+  badge.append(icon(state),tag)
+  heading.append(name,badge)
+  const table=el('table')
+  const cap=el('caption','sr',room.name+' '+board.week)
+  const head=el('thead'),tr=el('tr')
+  tr.append(el('th','',zh('开始','Start')))
+  for(let d=0;d<5;d++) {
+    const th=el('th',day===d?'hot':'',weekDay(d))
+    th.scope='col'
+    tr.append(th)
+  }
+  head.append(tr)
+  const body=el('tbody')
+  for(let h=9;h<17;h++) {
+    const row=el('tr')
+    const th=el('th',h>=hour&&h<hour+length?'hot':'',t(h))
+    th.scope='row'
+    row.append(th)
+    for(let d=0;d<5;d++){
+      const s=room.slots.find(s=>s.day===d&&s.hour===h)
+      const a=action(s),td=el('td')
+      const selected=d===day&&h>=hour&&h<hour+length
+      const cell=button('',()=>evidence(room,s),'cell '+a+(selected?' picked':'')+(edits.has(s.refs[0])?' touched':''))
+      cell.id='b'+i+'-'+s.cell
+      cell.dataset.status=a
+      cell.dataset.cell=s.cell
+      cell.style.setProperty('--original',s.fill&&s.fill!=='?'?s.fill:'#fff')
+      cell.append(icon(a),el('span','',label(a)))
+      const aria=[room.name,weekDay(d),date(d),notation(s),label(a),s.cell,why(reason(s)),selected?zh('已选时段','selected interval'):''].join(' ')
+      cell.setAttribute('aria-label',aria)
+      cell.title=aria
+      cell.setAttribute('aria-haspopup','dialog')
+      cell.tabIndex=(d===day&&h===hour)?0:-1
+      cell.addEventListener('keydown',e=>{
+        const dir={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowRight:[1,0],ArrowLeft:[-1,0],Home:[-d,0],End:[4-d,0]}[e.key]
+        if(!dir)return
+        e.preventDefault()
+        const next=room.slots.find(x=>x.day===d+dir[0]&&x.hour===h+dir[1])
+        if(!next)return
+        cell.tabIndex=-1
+        const dest=$('b'+i+'-'+next.cell)
+        dest.tabIndex=0
+        dest.focus()
+      })
+      cell.addEventListener('focus',()=>{
+        for(const item of table.querySelectorAll('.cell')) item.tabIndex=item===cell?0:-1
+      })
+      td.append(cell)
+      row.append(td)
+    }
+    body.append(row)
+  }
+  table.append(cap,head,body)
+  const cite=el('div','cite'),target=issue||shown[0]
+  const labelRef=target.cell+(target.refs.length?' → '+target.refs.map(x=>originals.get(x).cell).join('/'):'')
+  const link=button(labelRef,()=>evidence(room,target))
+  link.setAttribute('aria-label',room.name+' '+labelRef+zh('，查看原文',' open notice'))
+  const text=target.refs.length===1?originals.get(target.refs[0]).text:why(reason(target))
+  cite.append(link,el('p','',text))
+  card.append(heading,table,cite)
+  return {card,ok:!issue}
+}
+
+function review(){
+  const groups=new Map()
+  let changed=0,n=0
+  for(const room of board.rooms) for(const s of room.slots){
+    if(edits.has(s.refs[0])) changed++
+    if(action(s)!=='check')continue
+    n++
+    const k=reason(s)
+    if(!groups.has(k))groups.set(k,[])
+    groups.get(k).push({room,s})
+  }
+  $('reviewTitle').textContent=zh('待确认 · '+n+' / '+board.slots+' 格','Needs review · '+n+' / '+board.slots)
+  $('reviewHint').textContent=zh('按原因查看。点任一格可核对整条图例。','Choose a reason or a cell to review its source.')
+  $('issues').replaceChildren()
+  for(const [k,items] of [...groups].sort((a,b)=>b[1].length-a[1].length)){
+    const b=button(why(k),()=>{
+      const first=items[0]
+      if(items.length===1||items.every(({s})=>s.refs.length&&s.refs[0]===first.s.refs[0])) {
+        evidence(first.room,first.s)
+        return
+      }
+      const list=el('div','details')
+      for(const {room,s} of items){
+        list.append(button(room.name+' · '+s.cell+' · '+weekDay(s.day)+' '+notation(s),()=>evidence(room,s)))
+      }
+      open(why(k),items.length+zh(' 格待核对',' cells to review'),[list])
+    })
+    b.dataset.reason=k
+    b.append(el('span','num',items.length))
+    $('issues').append(b)
+  }
+  $('reset').hidden=$('editNote').hidden=!edits.size
+  $('reset').textContent=zh('撤销全部修正','Undo all edits')
+  const changes=[...edits].map(([id,val])=>id+' → '+label(val)).join(' · ')
+  $('editNote').textContent=zh('本页已修正 '+changed+' 格，刷新即恢复。','Session edits affect '+changed+' cells. Reload to restore. ')+changes
+  $('printNote').textContent=zh('待确认 '+n+' 格。','Check '+n+' slots. ')+(changed?$('editNote').textContent:'')
+}
+function setMode(){
+  document.body.dataset.mode=mode
+  for (const b of document.querySelectorAll('#modes button')) {
+    b.setAttribute('aria-pressed',b.dataset.mode===mode)
+    b.textContent=({words:zh('图文','Labels'),raw:zh('原色','Fills'),gray:zh('灰度','Gray'),mono:zh('黑白','B&W')})[b.dataset.mode]
+  }
+  $('guide').hidden=mode==='words'||mode==='mono'
+  $('guide').textContent=zh('此视图只模拟原表格的填色，建议切回图文或黑白。相同填色在不同教室可能表示相反的规定。',
+    'These are the source fills. The same fill can mean opposite things in different rooms. Switch to Labels or B&W to read the rules.')
+}
+function showProof(){
+  const x=board.info
+  const items=[
+    [zh('工作簿','Workbook'),board.sha256],
+    ['Spark',x.model.repo+' · '+x.model.file],
+    [zh('模型版本','Revision'),x.model.revision],
+    ['SparkACEHarness',x.harnessRef],
+    [zh('原始推理设备','Original inference device'),x.hardware],
+    [zh('运行设置','Settings'),'T '+x.params.temperature+' · seed '+x.params.seed+' · ctx '+x.settings.contextWindow+' · '+x.settings.threads+' threads'],
+    [zh('本地模型 · 原始图例','Local model · source notices'),originals.size+zh(' 条，两种问法。',' notices, two prompts.')]
+  ]
+  const nodes=items.map(([l,v])=>{
+    const n=el('div','plaque')
+    n.append(el('h3','',l),el('code','',v))
+    return n
+  })
+  nodes.push(el('p','muted',zh('这里只展示已生成的结果，打开网页不会启动模型。原始回答见 trace.json，逐格记录见 rooms.json。','This file displays a saved run. Opening it does not start inference. See trace.json for both answers and rooms.json for all slots.')))
+  open(zh('运行记录','Run details'),'SPARK × SPARKACEHARNESS',nodes)
+}
+function render(){
+  document.documentElement.lang=document.body.lang=en?'en':'zh-Hans'
+  $('title').textContent=zh('空教室','Room for Study')
+  $('subtitle').textContent=zh('Room for Study','空教室 · WEEKLY GUIDE')
+  $('skip').textContent=zh('跳到时段表','Skip to timetable')
+  $('week').textContent=board.week.slice(0,4)+' · '+date(0)+' — '+date(4)
+  $('sample').hidden=!board.demo
+  $('sample').textContent=zh('虚构样表','Demo')
+  $('language').textContent=zh('English','中文')
+  $('print').replaceChildren(icon('print'),el('span','',zh('打印','Print')))
+  $('print').setAttribute('aria-label',zh('打印时段表','Print timetable'))
+  $('dismiss').replaceChildren(icon('close',20))
+  $('dismiss').setAttribute('aria-label',zh('关闭','Close'))
+  $('question').textContent=zh('没预约，哪里可以连续自习？','Where can I study without booking?')
+  $('dayLab').textContent=zh('日期','Day')
+  $('hourLab').textContent=zh('开始时间','Start')
+  $('lengthLab').textContent=zh('时长','Stay')
+  $('boardTitle').textContent=zh('一周时段','Week view')
+  $('boardHint').textContent=zh('黑框标出所选时段。点格子或用方向键和回车查原文。','Outlined slots are selected. Click or use arrows and Enter.')
+  $('modes').setAttribute('aria-label',zh('显示方式','Display mode'))
+  $('disclaimer').textContent=zh('只看静态开放规则，不代表实时余座。出发前请核对原文和现场通知。','Static rules only. Check the original notices and availability before you go.')
+  $('proof').replaceChildren(zh('查看本地运行记录','Local run details'),icon('arrow',16))
+  filters()
+  const panels=board.rooms.map(renderRoom)
+  $('boards').replaceChildren(...panels.map(r=>r.card))
+  const good=board.rooms.filter((_,i)=>panels[i].ok)
+  $('summary').replaceChildren(icon('clock'),interval()+' · '+zh('无需预约','No booking'))
+  $('result').textContent=good.length?good.map(r=>r.name).join(' / '):zh('暂无匹配教室','No match')
+  $('exp').textContent=good.length?zh('连续 '+length+' 小时都可直接去。请先核对原文。',
+    'All '+length+' selected hour'+(length===1?' is':'s are')+' walk-in. Check the notices below.'):
+    zh('没有教室在所选时段全程可直接去。试试调整时间。','No room offers walk-in access for this whole interval. Try another time.')
+  setMode()
+  review()
+}
+$('dismiss').onclick=()=>$('details').close()
+$('details').addEventListener('click',e=>{
+  const r=$('details').getBoundingClientRect()
+  if(e.target===$('details')&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)) $('details').close()
+})
+$('language').onclick=()=>{en=!en;render()}
+$('reset').onclick=()=>{edits.clear();render();$('reviewTitle').tabIndex=-1;$('reviewTitle').focus()}
+$('proof').onclick=showProof
+$('print').onclick=()=>window.print()
+for(const b of document.querySelectorAll('#modes button')) b.onclick=()=>{mode=b.dataset.mode;setMode()}
+for (const id of ['day','hour','length']) $(id).onchange=()=>{
+  day=Number($('day').value)
+  hour=Number($('hour').value)
+  length=Number($('length').value)
+  render()
+}
+render()
+</script>
+</body>
+</html>
