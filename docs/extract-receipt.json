@@ -1,0 +1,54 @@
+{
+  "operation": "extract",
+  "version": 1,
+  "parameters": {
+    "book": "input.xlsx",
+    "source": "source.json"
+  },
+  "inputs": [
+    {
+      "file": "input.xlsx",
+      "sha256": "8bb7a2540f28320fd60f07bfaf6245c3342ef2767c0250b4975070ca5d338796"
+    }
+  ],
+  "outputs": [
+    {
+      "file": "source.json",
+      "sha256": "7360735b9be08b368f3488793bb265507dd721f286d0e33329f1716e0d511bc5"
+    }
+  ],
+  "executor": [
+    {
+      "file": "operations.json",
+      "sha256": "148743b9382b24f02859684177d87b00708468b410d685694a75bf473e41ae3e"
+    },
+    {
+      "file": "room.py",
+      "sha256": "c4184d6fe0ac6a120be55d63c84ca1aa4fbc2edea44364d1f6af22a5bf859962"
+    },
+    {
+      "file": "execute.py",
+      "sha256": "3dd7d8e2e7c4e91ccc5dfa19ea7cdd3baebbef6da26a5fd9b927ef0147fb8140"
+    },
+    {
+      "file": "tabular.py",
+      "sha256": "46b1fa14cfcc20257a5f0805a4e175a71117bf7b69f268427ac4eadb779ad9c7"
+    }
+  ],
+  "authorized": [
+    {
+      "operation": "extract",
+      "tool": "read",
+      "files": [
+        "input.xlsx"
+      ]
+    },
+    {
+      "operation": "extract",
+      "tool": "write",
+      "files": [
+        "source.json"
+      ]
+    }
+  ]
+}

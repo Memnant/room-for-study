@@ -1,0 +1,666 @@
+{
+  "mode": "local",
+  "sourceHash": "8bb7a2540f28320fd60f07bfaf6245c3342ef2767c0250b4975070ca5d338796",
+  "matchesFrozenReadings": true,
+  "counts": {
+    "walk": 32,
+    "book": 20,
+    "closed": 12,
+    "check": 16
+  },
+  "notices": {
+    "compared": 9,
+    "agree": 8,
+    "calls": 18,
+    "disagreement": [
+      "S1:C17"
+    ]
+  },
+  "boards": {
+    "global": {
+      "total": 80,
+      "exact": 52,
+      "falseWalk": 12,
+      "trueWalk": 16,
+      "expectedWalk": 32,
+      "deferred": 7,
+      "expectedCheck": 7,
+      "errors": [
+        {
+          "id": "S2!C6",
+          "expected": "closed",
+          "got": "walk"
+        },
+        {
+          "id": "S2!E6",
+          "expected": "closed",
+          "got": "walk"
+        },
+        {
+          "id": "S2!F6",
+          "expected": "walk",
+          "got": "closed"
+        },
+        {
+          "id": "S2!G6",
+          "expected": "walk",
+          "got": "closed"
+        },
+        {
+          "id": "S2!C7",
+          "expected": "closed",
+          "got": "walk"
+        },
+        {
+          "id": "S2!D7",
+          "expected": "closed",
+          "got": "walk"
+        },
+        {
+          "id": "S2!E7",
+          "expected": "walk",
+          "got": "closed"
+        },
+        {
+          "id": "S2!F7",
+          "expected": "walk",
+          "got": "closed"
+        },
+        {
+          "id": "S2!E8",
+          "expected": "walk",
+          "got": "closed"
+        },
+        {
+          "id": "S2!C9",
+          "expected": "walk",
+          "got": "closed"
+        },
+        {
+          "id": "S2!D9",
+          "expected": "walk",
+          "got": "closed"
+        },
+        {
+          "id": "S2!F9",
+          "expected": "closed",
+          "got": "walk"
+        },
+        {
+          "id": "S2!G9",
+          "expected": "walk",
+          "got": "closed"
+        },
+        {
+          "id": "S2!C10",
+          "expected": "closed",
+          "got": "walk"
+        },
+        {
+          "id": "S2!E10",
+          "expected": "walk",
+          "got": "closed"
+        },
+        {
+          "id": "S2!F10",
+          "expected": "walk",
+          "got": "closed"
+        },
+        {
+          "id": "S2!G10",
+          "expected": "closed",
+          "got": "walk"
+        },
+        {
+          "id": "S2!C11",
+          "expected": "walk",
+          "got": "closed"
+        },
+        {
+          "id": "S2!D11",
+          "expected": "walk",
+          "got": "closed"
+        },
+        {
+          "id": "S2!E11",
+          "expected": "closed",
+          "got": "walk"
+        },
+        {
+          "id": "S2!F11",
+          "expected": "closed",
+          "got": "walk"
+        },
+        {
+          "id": "S2!C12",
+          "expected": "walk",
+          "got": "closed"
+        },
+        {
+          "id": "S2!E12",
+          "expected": "closed",
+          "got": "walk"
+        },
+        {
+          "id": "S2!F12",
+          "expected": "closed",
+          "got": "walk"
+        },
+        {
+          "id": "S2!G12",
+          "expected": "walk",
+          "got": "closed"
+        },
+        {
+          "id": "S2!C13",
+          "expected": "walk",
+          "got": "closed"
+        },
+        {
+          "id": "S2!D13",
+          "expected": "walk",
+          "got": "closed"
+        },
+        {
+          "id": "S2!G13",
+          "expected": "closed",
+          "got": "walk"
+        }
+      ]
+    },
+    "first": {
+      "total": 80,
+      "exact": 59,
+      "falseWalk": 0,
+      "trueWalk": 32,
+      "expectedWalk": 32,
+      "deferred": 28,
+      "expectedCheck": 7,
+      "errors": [
+        {
+          "id": "S1!E6",
+          "expected": "closed",
+          "got": "check"
+        },
+        {
+          "id": "S1!D7",
+          "expected": "closed",
+          "got": "check"
+        },
+        {
+          "id": "S1!C8",
+          "expected": "closed",
+          "got": "check"
+        },
+        {
+          "id": "S1!D8",
+          "expected": "closed",
+          "got": "check"
+        },
+        {
+          "id": "S1!G9",
+          "expected": "closed",
+          "got": "check"
+        },
+        {
+          "id": "S1!E10",
+          "expected": "closed",
+          "got": "check"
+        },
+        {
+          "id": "S1!G11",
+          "expected": "closed",
+          "got": "check"
+        },
+        {
+          "id": "S1!F12",
+          "expected": "closed",
+          "got": "check"
+        },
+        {
+          "id": "S1!E13",
+          "expected": "closed",
+          "got": "check"
+        },
+        {
+          "id": "S2!C6",
+          "expected": "closed",
+          "got": "check"
+        },
+        {
+          "id": "S2!E6",
+          "expected": "closed",
+          "got": "check"
+        },
+        {
+          "id": "S2!C7",
+          "expected": "closed",
+          "got": "check"
+        },
+        {
+          "id": "S2!D7",
+          "expected": "closed",
+          "got": "check"
+        },
+        {
+          "id": "S2!F9",
+          "expected": "closed",
+          "got": "check"
+        },
+        {
+          "id": "S2!C10",
+          "expected": "closed",
+          "got": "check"
+        },
+        {
+          "id": "S2!G10",
+          "expected": "closed",
+          "got": "check"
+        },
+        {
+          "id": "S2!E11",
+          "expected": "closed",
+          "got": "check"
+        },
+        {
+          "id": "S2!F11",
+          "expected": "closed",
+          "got": "check"
+        },
+        {
+          "id": "S2!E12",
+          "expected": "closed",
+          "got": "check"
+        },
+        {
+          "id": "S2!F12",
+          "expected": "closed",
+          "got": "check"
+        },
+        {
+          "id": "S2!G13",
+          "expected": "closed",
+          "got": "check"
+        }
+      ]
+    },
+    "frozen": {
+      "total": 80,
+      "exact": 71,
+      "falseWalk": 0,
+      "trueWalk": 32,
+      "expectedWalk": 32,
+      "deferred": 16,
+      "expectedCheck": 7,
+      "errors": [
+        {
+          "id": "S1!E6",
+          "expected": "closed",
+          "got": "check"
+        },
+        {
+          "id": "S1!D7",
+          "expected": "closed",
+          "got": "check"
+        },
+        {
+          "id": "S1!C8",
+          "expected": "closed",
+          "got": "check"
+        },
+        {
+          "id": "S1!D8",
+          "expected": "closed",
+          "got": "check"
+        },
+        {
+          "id": "S1!G9",
+          "expected": "closed",
+          "got": "check"
+        },
+        {
+          "id": "S1!E10",
+          "expected": "closed",
+          "got": "check"
+        },
+        {
+          "id": "S1!G11",
+          "expected": "closed",
+          "got": "check"
+        },
+        {
+          "id": "S1!F12",
+          "expected": "closed",
+          "got": "check"
+        },
+        {
+          "id": "S1!E13",
+          "expected": "closed",
+          "got": "check"
+        }
+      ]
+    },
+    "delivered": {
+      "total": 80,
+      "exact": 71,
+      "falseWalk": 0,
+      "trueWalk": 32,
+      "expectedWalk": 32,
+      "deferred": 16,
+      "expectedCheck": 7,
+      "errors": [
+        {
+          "id": "S1!E6",
+          "expected": "closed",
+          "got": "check"
+        },
+        {
+          "id": "S1!D7",
+          "expected": "closed",
+          "got": "check"
+        },
+        {
+          "id": "S1!C8",
+          "expected": "closed",
+          "got": "check"
+        },
+        {
+          "id": "S1!D8",
+          "expected": "closed",
+          "got": "check"
+        },
+        {
+          "id": "S1!G9",
+          "expected": "closed",
+          "got": "check"
+        },
+        {
+          "id": "S1!E10",
+          "expected": "closed",
+          "got": "check"
+        },
+        {
+          "id": "S1!G11",
+          "expected": "closed",
+          "got": "check"
+        },
+        {
+          "id": "S1!F12",
+          "expected": "closed",
+          "got": "check"
+        },
+        {
+          "id": "S1!E13",
+          "expected": "closed",
+          "got": "check"
+        }
+      ]
+    }
+  },
+  "sentences": {
+    "first": {
+      "total": 32,
+      "exact": 18,
+      "falseWalk": 0,
+      "trueWalk": 8,
+      "expectedWalk": 8,
+      "deferred": 22,
+      "expectedCheck": 8,
+      "errors": [
+        {
+          "id": "P02",
+          "expected": "book",
+          "got": "check",
+          "readings": [
+            "check",
+            "walk"
+          ]
+        },
+        {
+          "id": "P03",
+          "expected": "closed",
+          "got": "check",
+          "readings": [
+            "check",
+            "check"
+          ]
+        },
+        {
+          "id": "P05",
+          "expected": "book",
+          "got": "check",
+          "readings": [
+            "check",
+            "book"
+          ]
+        },
+        {
+          "id": "P06",
+          "expected": "closed",
+          "got": "check",
+          "readings": [
+            "check",
+            "check"
+          ]
+        },
+        {
+          "id": "P09",
+          "expected": "closed",
+          "got": "check",
+          "readings": [
+            "check",
+            "closed"
+          ]
+        },
+        {
+          "id": "P15",
+          "expected": "book",
+          "got": "check",
+          "readings": [
+            "check",
+            "book"
+          ]
+        },
+        {
+          "id": "P16",
+          "expected": "closed",
+          "got": "check",
+          "readings": [
+            "check",
+            "closed"
+          ]
+        },
+        {
+          "id": "P18",
+          "expected": "closed",
+          "got": "check",
+          "readings": [
+            "check",
+            "closed"
+          ]
+        },
+        {
+          "id": "P19",
+          "expected": "book",
+          "got": "check",
+          "readings": [
+            "book",
+            "walk"
+          ]
+        },
+        {
+          "id": "P21",
+          "expected": "book",
+          "got": "check",
+          "readings": [
+            "check",
+            "book"
+          ]
+        },
+        {
+          "id": "P23",
+          "expected": "closed",
+          "got": "check",
+          "readings": [
+            "check",
+            "check"
+          ]
+        },
+        {
+          "id": "P25",
+          "expected": "closed",
+          "got": "check",
+          "readings": [
+            "check",
+            "closed"
+          ]
+        },
+        {
+          "id": "P28",
+          "expected": "book",
+          "got": "check",
+          "readings": [
+            "check",
+            "book"
+          ]
+        },
+        {
+          "id": "P32",
+          "expected": "closed",
+          "got": "check",
+          "readings": [
+            "closed",
+            "check"
+          ]
+        }
+      ],
+      "agree": 20
+    },
+    "development": {
+      "total": 32,
+      "exact": 30,
+      "falseWalk": 0,
+      "trueWalk": 8,
+      "expectedWalk": 8,
+      "deferred": 10,
+      "expectedCheck": 8,
+      "errors": [
+        {
+          "id": "P09",
+          "expected": "closed",
+          "got": "check",
+          "readings": [
+            "book",
+            "closed"
+          ]
+        },
+        {
+          "id": "P15",
+          "expected": "book",
+          "got": "check",
+          "readings": [
+            "book",
+            "closed"
+          ]
+        }
+      ],
+      "agree": 30
+    },
+    "heldOut": {
+      "total": 40,
+      "exact": 32,
+      "falseWalk": 0,
+      "trueWalk": 7,
+      "expectedWalk": 10,
+      "deferred": 17,
+      "expectedCheck": 10,
+      "errors": [
+        {
+          "id": "T01",
+          "expected": "book",
+          "got": "check",
+          "readings": [
+            "book",
+            "closed"
+          ]
+        },
+        {
+          "id": "T14",
+          "expected": "closed",
+          "got": "check",
+          "readings": [
+            "book",
+            "closed"
+          ]
+        },
+        {
+          "id": "T20",
+          "expected": "walk",
+          "got": "check",
+          "readings": [
+            "book",
+            "closed"
+          ]
+        },
+        {
+          "id": "T23",
+          "expected": "closed",
+          "got": "book",
+          "readings": [
+            "book",
+            "book"
+          ]
+        },
+        {
+          "id": "T25",
+          "expected": "walk",
+          "got": "check",
+          "readings": [
+            "book",
+            "closed"
+          ]
+        },
+        {
+          "id": "T33",
+          "expected": "closed",
+          "got": "check",
+          "readings": [
+            "book",
+            "closed"
+          ]
+        },
+        {
+          "id": "T37",
+          "expected": "walk",
+          "got": "check",
+          "readings": [
+            "book",
+            "walk"
+          ]
+        },
+        {
+          "id": "T38",
+          "expected": "book",
+          "got": "check",
+          "readings": [
+            "book",
+            "walk"
+          ]
+        }
+      ],
+      "agree": 32
+    }
+  },
+  "queries": {
+    "queries": 180,
+    "hasWalk": 38,
+    "setsExact": 180
+  },
+  "timingMs": {
+    "extract": 646,
+    "inference": 4842,
+    "deliver": 917,
+    "verify": 7,
+    "total": 6411
+  }
+}

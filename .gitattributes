@@ -4,3 +4,8 @@
 *.webp binary
 *.mp4 binary
 *.pdf binary
+
+*.pdf binary
+
+# Exact Windows executor output. The receipt covers the CRLF bytes too.
+docs/source.json -text

@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "mode": "local",
+  "sourceHash": "8bb7a2540f28320fd60f07bfaf6245c3342ef2767c0250b4975070ca5d338796",
+  "timingMs": {
+    "extract": 646,
+    "inference": 4842,
+    "deliver": 917,
+    "verify": 7,
+    "total": 6411
+  },
+  "originalUnchanged": true,
+  "markdownPassed": true,
+  "datesGrounded": true,
+  "checked": 80,
+  "counts": {
+    "walk": 32,
+    "book": 20,
+    "closed": 12,
+    "check": 16
+  },
+  "textRows": 80,
+  "embeddedBoard": true,
+  "receiptsVerified": true
+}

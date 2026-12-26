@@ -1,0 +1,1210 @@
+{
+  "version": 1,
+  "demo": true,
+  "sha256": "8bb7a2540f28320fd60f07bfaf6245c3342ef2767c0250b4975070ca5d338796",
+  "week": "2027-01-04",
+  "slots": 80,
+  "rooms": [
+    {
+      "name": "北楼 203",
+      "dates": [
+        "2027-01-04",
+        "2027-01-05",
+        "2027-01-06",
+        "2027-01-07",
+        "2027-01-08"
+      ],
+      "legend": [
+        {
+          "id": "S1:C16",
+          "swatch": "B16",
+          "cell": "C16",
+          "fill": "#60A488",
+          "text": "不用提前登记，看见空位就坐。",
+          "readings": [
+            {
+              "prompt": "desk",
+              "raw": "B",
+              "stop": "stop",
+              "promptTokens": 147,
+              "completionTokens": 2,
+              "durationMs": 82
+            },
+            {
+              "prompt": "rights",
+              "raw": "可用",
+              "stop": "stop",
+              "promptTokens": 106,
+              "completionTokens": 2,
+              "durationMs": 82
+            }
+          ],
+          "action": "walk",
+          "reason": "agreed"
+        },
+        {
+          "id": "S1:C17",
+          "swatch": "B17",
+          "cell": "C17",
+          "fill": "#D4837A",
+          "text": "系里借去开会了，自习请换个时段。",
+          "readings": [
+            {
+              "prompt": "desk",
+              "raw": "D",
+              "stop": "stop",
+              "promptTokens": 149,
+              "completionTokens": 2,
+              "durationMs": 56
+            },
+            {
+              "prompt": "rights",
+              "raw": "不可用",
+              "stop": "stop",
+              "promptTokens": 108,
+              "completionTokens": 3,
+              "durationMs": 58
+            }
+          ],
+          "action": "check",
+          "reason": "disagree"
+        },
+        {
+          "id": "S1:C18",
+          "swatch": "B18",
+          "cell": "C18",
+          "fill": "#8AA7E5",
+          "text": "进门时请出示提前预约的凭证。",
+          "readings": [
+            {
+              "prompt": "desk",
+              "raw": "D",
+              "stop": "stop",
+              "promptTokens": 146,
+              "completionTokens": 2,
+              "durationMs": 54
+            },
+            {
+              "prompt": "rights",
+              "raw": "需约",
+              "stop": "stop",
+              "promptTokens": 105,
+              "completionTokens": 3,
+              "durationMs": 57
+            }
+          ],
+          "action": "book",
+          "reason": "agreed"
+        },
+        {
+          "id": "S1:C19",
+          "swatch": "B19",
+          "cell": "C19",
+          "fill": "#ECC55C",
+          "text": "值班员还没排好班，能否进来请等通知。",
+          "readings": [
+            {
+              "prompt": "desk",
+              "raw": "C",
+              "stop": "stop",
+              "promptTokens": 150,
+              "completionTokens": 2,
+              "durationMs": 56
+            },
+            {
+              "prompt": "rights",
+              "raw": "未知",
+              "stop": "stop",
+              "promptTokens": 109,
+              "completionTokens": 2,
+              "durationMs": 53
+            }
+          ],
+          "action": "check",
+          "reason": "unclear"
+        }
+      ],
+      "slots": [
+        {
+          "cell": "C6",
+          "day": 0,
+          "hour": 9,
+          "fill": "#60A488",
+          "refs": [
+            "S1:C16"
+          ],
+          "action": "walk",
+          "reason": "agreed"
+        },
+        {
+          "cell": "D6",
+          "day": 1,
+          "hour": 9,
+          "fill": "#60A488",
+          "refs": [
+            "S1:C16"
+          ],
+          "action": "walk",
+          "reason": "agreed"
+        },
+        {
+          "cell": "E6",
+          "day": 2,
+          "hour": 9,
+          "fill": "#D4837A",
+          "refs": [
+            "S1:C17"
+          ],
+          "action": "check",
+          "reason": "disagree"
+        },
+        {
+          "cell": "F6",
+          "day": 3,
+          "hour": 9,
+          "fill": "#8AA7E5",
+          "refs": [
+            "S1:C18"
+          ],
+          "action": "book",
+          "reason": "agreed"
+        },
+        {
+          "cell": "G6",
+          "day": 4,
+          "hour": 9,
+          "fill": "#60A488",
+          "refs": [
+            "S1:C16"
+          ],
+          "action": "walk",
+          "reason": "agreed"
+        },
+        {
+          "cell": "C7",
+          "day": 0,
+          "hour": 10,
+          "fill": "#60A488",
+          "refs": [
+            "S1:C16"
+          ],
+          "action": "walk",
+          "reason": "agreed"
+        },
+        {
+          "cell": "D7",
+          "day": 1,
+          "hour": 10,
+          "fill": "#D4837A",
+          "refs": [
+            "S1:C17"
+          ],
+          "action": "check",
+          "reason": "disagree"
+        },
+        {
+          "cell": "E7",
+          "day": 2,
+          "hour": 10,
+          "fill": "#8AA7E5",
+          "refs": [
+            "S1:C18"
+          ],
+          "action": "book",
+          "reason": "agreed"
+        },
+        {
+          "cell": "F7",
+          "day": 3,
+          "hour": 10,
+          "fill": "#8AA7E5",
+          "refs": [
+            "S1:C18"
+          ],
+          "action": "book",
+          "reason": "agreed"
+        },
+        {
+          "cell": "G7",
+          "day": 4,
+          "hour": 10,
+          "fill": "#60A488",
+          "refs": [
+            "S1:C16"
+          ],
+          "action": "walk",
+          "reason": "agreed"
+        },
+        {
+          "cell": "C8",
+          "day": 0,
+          "hour": 11,
+          "fill": "#D4837A",
+          "refs": [
+            "S1:C17"
+          ],
+          "action": "check",
+          "reason": "disagree"
+        },
+        {
+          "cell": "D8",
+          "day": 1,
+          "hour": 11,
+          "fill": "#D4837A",
+          "refs": [
+            "S1:C17"
+          ],
+          "action": "check",
+          "reason": "disagree"
+        },
+        {
+          "cell": "E8",
+          "day": 2,
+          "hour": 11,
+          "fill": "#8AA7E5",
+          "refs": [
+            "S1:C18"
+          ],
+          "action": "book",
+          "reason": "agreed"
+        },
+        {
+          "cell": "F8",
+          "day": 3,
+          "hour": 11,
+          "fill": "#60A488",
+          "refs": [
+            "S1:C16"
+          ],
+          "action": "walk",
+          "reason": "agreed"
+        },
+        {
+          "cell": "G8",
+          "day": 4,
+          "hour": 11,
+          "fill": "#ECC55C",
+          "refs": [
+            "S1:C19"
+          ],
+          "action": "check",
+          "reason": "unclear"
+        },
+        {
+          "cell": "C9",
+          "day": 0,
+          "hour": 12,
+          "fill": "#8AA7E5",
+          "refs": [
+            "S1:C18"
+          ],
+          "action": "book",
+          "reason": "agreed"
+        },
+        {
+          "cell": "D9",
+          "day": 1,
+          "hour": 12,
+          "fill": "#60A488",
+          "refs": [
+            "S1:C16"
+          ],
+          "action": "walk",
+          "reason": "agreed"
+        },
+        {
+          "cell": "E9",
+          "day": 2,
+          "hour": 12,
+          "fill": "#60A488",
+          "refs": [
+            "S1:C16"
+          ],
+          "action": "walk",
+          "reason": "agreed"
+        },
+        {
+          "cell": "F9",
+          "day": 3,
+          "hour": 12,
+          "fill": "#60A488",
+          "refs": [
+            "S1:C16"
+          ],
+          "action": "walk",
+          "reason": "agreed"
+        },
+        {
+          "cell": "G9",
+          "day": 4,
+          "hour": 12,
+          "fill": "#D4837A",
+          "refs": [
+            "S1:C17"
+          ],
+          "action": "check",
+          "reason": "disagree"
+        },
+        {
+          "cell": "C10",
+          "day": 0,
+          "hour": 13,
+          "fill": "#8AA7E5",
+          "refs": [
+            "S1:C18"
+          ],
+          "action": "book",
+          "reason": "agreed"
+        },
+        {
+          "cell": "D10",
+          "day": 1,
+          "hour": 13,
+          "fill": "#60A488",
+          "refs": [
+            "S1:C16"
+          ],
+          "action": "walk",
+          "reason": "agreed"
+        },
+        {
+          "cell": "E10",
+          "day": 2,
+          "hour": 13,
+          "fill": "#D4837A",
+          "refs": [
+            "S1:C17"
+          ],
+          "action": "check",
+          "reason": "disagree"
+        },
+        {
+          "cell": "F10",
+          "day": 3,
+          "hour": 13,
+          "fill": "#60A488",
+          "refs": [
+            "S1:C16"
+          ],
+          "action": "walk",
+          "reason": "agreed"
+        },
+        {
+          "cell": "G10",
+          "day": 4,
+          "hour": 13,
+          "fill": "#ECC55C",
+          "refs": [
+            "S1:C19"
+          ],
+          "action": "check",
+          "reason": "unclear"
+        },
+        {
+          "cell": "C11",
+          "day": 0,
+          "hour": 14,
+          "fill": "#60A488",
+          "refs": [
+            "S1:C16"
+          ],
+          "action": "walk",
+          "reason": "agreed"
+        },
+        {
+          "cell": "D11",
+          "day": 1,
+          "hour": 14,
+          "fill": "#8AA7E5",
+          "refs": [
+            "S1:C18"
+          ],
+          "action": "book",
+          "reason": "agreed"
+        },
+        {
+          "cell": "E11",
+          "day": 2,
+          "hour": 14,
+          "fill": "#60A488",
+          "refs": [
+            "S1:C16"
+          ],
+          "action": "walk",
+          "reason": "agreed"
+        },
+        {
+          "cell": "F11",
+          "day": 3,
+          "hour": 14,
+          "fill": "#BC94D9",
+          "refs": [],
+          "action": "check",
+          "reason": "unknown"
+        },
+        {
+          "cell": "G11",
+          "day": 4,
+          "hour": 14,
+          "fill": "#D4837A",
+          "refs": [
+            "S1:C17"
+          ],
+          "action": "check",
+          "reason": "disagree"
+        },
+        {
+          "cell": "C12",
+          "day": 0,
+          "hour": 15,
+          "fill": "#ECC55C",
+          "refs": [
+            "S1:C19"
+          ],
+          "action": "check",
+          "reason": "unclear"
+        },
+        {
+          "cell": "D12",
+          "day": 1,
+          "hour": 15,
+          "fill": "#8AA7E5",
+          "refs": [
+            "S1:C18"
+          ],
+          "action": "book",
+          "reason": "agreed"
+        },
+        {
+          "cell": "E12",
+          "day": 2,
+          "hour": 15,
+          "fill": "#60A488",
+          "refs": [
+            "S1:C16"
+          ],
+          "action": "walk",
+          "reason": "agreed"
+        },
+        {
+          "cell": "F12",
+          "day": 3,
+          "hour": 15,
+          "fill": "#D4837A",
+          "refs": [
+            "S1:C17"
+          ],
+          "action": "check",
+          "reason": "disagree"
+        },
+        {
+          "cell": "G12",
+          "day": 4,
+          "hour": 15,
+          "fill": "#60A488",
+          "refs": [
+            "S1:C16"
+          ],
+          "action": "walk",
+          "reason": "agreed"
+        },
+        {
+          "cell": "C13",
+          "day": 0,
+          "hour": 16,
+          "fill": null,
+          "refs": [],
+          "action": "check",
+          "reason": "missing"
+        },
+        {
+          "cell": "D13",
+          "day": 1,
+          "hour": 16,
+          "fill": "#60A488",
+          "refs": [
+            "S1:C16"
+          ],
+          "action": "walk",
+          "reason": "agreed"
+        },
+        {
+          "cell": "E13",
+          "day": 2,
+          "hour": 16,
+          "fill": "#D4837A",
+          "refs": [
+            "S1:C17"
+          ],
+          "action": "check",
+          "reason": "disagree"
+        },
+        {
+          "cell": "F13",
+          "day": 3,
+          "hour": 16,
+          "fill": "#8AA7E5",
+          "refs": [
+            "S1:C18"
+          ],
+          "action": "book",
+          "reason": "agreed"
+        },
+        {
+          "cell": "G13",
+          "day": 4,
+          "hour": 16,
+          "fill": "#8AA7E5",
+          "refs": [
+            "S1:C18"
+          ],
+          "action": "book",
+          "reason": "agreed"
+        }
+      ]
+    },
+    {
+      "name": "南楼 106",
+      "dates": [
+        "2027-01-04",
+        "2027-01-05",
+        "2027-01-06",
+        "2027-01-07",
+        "2027-01-08"
+      ],
+      "legend": [
+        {
+          "id": "S2:C16",
+          "swatch": "B16",
+          "cell": "C16",
+          "fill": "#60A488",
+          "text": "只供本周的研讨班上课，不接待个人自习。",
+          "readings": [
+            {
+              "prompt": "desk",
+              "raw": "A",
+              "stop": "stop",
+              "promptTokens": 150,
+              "completionTokens": 2,
+              "durationMs": 56
+            },
+            {
+              "prompt": "rights",
+              "raw": "不可用",
+              "stop": "stop",
+              "promptTokens": 109,
+              "completionTokens": 3,
+              "durationMs": 58
+            }
+          ],
+          "action": "closed",
+          "reason": "agreed"
+        },
+        {
+          "id": "S2:C17",
+          "swatch": "B17",
+          "cell": "C17",
+          "fill": "#D4837A",
+          "text": "不需要预约，带上书直接来就行。",
+          "readings": [
+            {
+              "prompt": "desk",
+              "raw": "B",
+              "stop": "stop",
+              "promptTokens": 146,
+              "completionTokens": 2,
+              "durationMs": 55
+            },
+            {
+              "prompt": "rights",
+              "raw": "可用",
+              "stop": "stop",
+              "promptTokens": 105,
+              "completionTokens": 2,
+              "durationMs": 68
+            }
+          ],
+          "action": "walk",
+          "reason": "agreed"
+        },
+        {
+          "id": "S2:C18",
+          "swatch": "B18",
+          "cell": "C18",
+          "fill": "#8AA7E5",
+          "text": "拿到预约码后才能来，请提前订位。",
+          "readings": [
+            {
+              "prompt": "desk",
+              "raw": "D",
+              "stop": "stop",
+              "promptTokens": 148,
+              "completionTokens": 2,
+              "durationMs": 55
+            },
+            {
+              "prompt": "rights",
+              "raw": "需约",
+              "stop": "stop",
+              "promptTokens": 107,
+              "completionTokens": 3,
+              "durationMs": 59
+            }
+          ],
+          "action": "book",
+          "reason": "agreed"
+        },
+        {
+          "id": "S2:C19",
+          "swatch": "B19",
+          "cell": "C19",
+          "fill": "#ECC55C",
+          "text": "空位向大家开放，可以直接入座。",
+          "readings": [
+            {
+              "prompt": "desk",
+              "raw": "B",
+              "stop": "stop",
+              "promptTokens": 146,
+              "completionTokens": 2,
+              "durationMs": 53
+            },
+            {
+              "prompt": "rights",
+              "raw": "可用",
+              "stop": "stop",
+              "promptTokens": 105,
+              "completionTokens": 2,
+              "durationMs": 54
+            }
+          ],
+          "action": "walk",
+          "reason": "agreed"
+        },
+        {
+          "id": "S2:C20",
+          "swatch": "B20",
+          "cell": "C20",
+          "fill": "#ECC55C",
+          "text": "正在维修，这段时间暂停开放。",
+          "readings": [
+            {
+              "prompt": "desk",
+              "raw": "A",
+              "stop": "stop",
+              "promptTokens": 144,
+              "completionTokens": 2,
+              "durationMs": 54
+            },
+            {
+              "prompt": "rights",
+              "raw": "不可用",
+              "stop": "stop",
+              "promptTokens": 103,
+              "completionTokens": 3,
+              "durationMs": 59
+            }
+          ],
+          "action": "closed",
+          "reason": "agreed"
+        }
+      ],
+      "slots": [
+        {
+          "cell": "C6",
+          "day": 0,
+          "hour": 9,
+          "fill": "#60A488",
+          "refs": [
+            "S2:C16"
+          ],
+          "action": "closed",
+          "reason": "agreed"
+        },
+        {
+          "cell": "D6",
+          "day": 1,
+          "hour": 9,
+          "fill": "#8AA7E5",
+          "refs": [
+            "S2:C18"
+          ],
+          "action": "book",
+          "reason": "agreed"
+        },
+        {
+          "cell": "E6",
+          "day": 2,
+          "hour": 9,
+          "fill": "#60A488",
+          "refs": [
+            "S2:C16"
+          ],
+          "action": "closed",
+          "reason": "agreed"
+        },
+        {
+          "cell": "F6",
+          "day": 3,
+          "hour": 9,
+          "fill": "#D4837A",
+          "refs": [
+            "S2:C17"
+          ],
+          "action": "walk",
+          "reason": "agreed"
+        },
+        {
+          "cell": "G6",
+          "day": 4,
+          "hour": 9,
+          "fill": "#D4837A",
+          "refs": [
+            "S2:C17"
+          ],
+          "action": "walk",
+          "reason": "agreed"
+        },
+        {
+          "cell": "C7",
+          "day": 0,
+          "hour": 10,
+          "fill": "#60A488",
+          "refs": [
+            "S2:C16"
+          ],
+          "action": "closed",
+          "reason": "agreed"
+        },
+        {
+          "cell": "D7",
+          "day": 1,
+          "hour": 10,
+          "fill": "#60A488",
+          "refs": [
+            "S2:C16"
+          ],
+          "action": "closed",
+          "reason": "agreed"
+        },
+        {
+          "cell": "E7",
+          "day": 2,
+          "hour": 10,
+          "fill": "#D4837A",
+          "refs": [
+            "S2:C17"
+          ],
+          "action": "walk",
+          "reason": "agreed"
+        },
+        {
+          "cell": "F7",
+          "day": 3,
+          "hour": 10,
+          "fill": "#D4837A",
+          "refs": [
+            "S2:C17"
+          ],
+          "action": "walk",
+          "reason": "agreed"
+        },
+        {
+          "cell": "G7",
+          "day": 4,
+          "hour": 10,
+          "fill": "#8AA7E5",
+          "refs": [
+            "S2:C18"
+          ],
+          "action": "book",
+          "reason": "agreed"
+        },
+        {
+          "cell": "C8",
+          "day": 0,
+          "hour": 11,
+          "fill": "#8AA7E5",
+          "refs": [
+            "S2:C18"
+          ],
+          "action": "book",
+          "reason": "agreed"
+        },
+        {
+          "cell": "D8",
+          "day": 1,
+          "hour": 11,
+          "fill": "#ECC55C",
+          "refs": [
+            "S2:C19",
+            "S2:C20"
+          ],
+          "action": "check",
+          "reason": "conflict"
+        },
+        {
+          "cell": "E8",
+          "day": 2,
+          "hour": 11,
+          "fill": "#D4837A",
+          "refs": [
+            "S2:C17"
+          ],
+          "action": "walk",
+          "reason": "agreed"
+        },
+        {
+          "cell": "F8",
+          "day": 3,
+          "hour": 11,
+          "fill": "#8AA7E5",
+          "refs": [
+            "S2:C18"
+          ],
+          "action": "book",
+          "reason": "agreed"
+        },
+        {
+          "cell": "G8",
+          "day": 4,
+          "hour": 11,
+          "fill": "#8AA7E5",
+          "refs": [
+            "S2:C18"
+          ],
+          "action": "book",
+          "reason": "agreed"
+        },
+        {
+          "cell": "C9",
+          "day": 0,
+          "hour": 12,
+          "fill": "#D4837A",
+          "refs": [
+            "S2:C17"
+          ],
+          "action": "walk",
+          "reason": "agreed"
+        },
+        {
+          "cell": "D9",
+          "day": 1,
+          "hour": 12,
+          "fill": "#D4837A",
+          "refs": [
+            "S2:C17"
+          ],
+          "action": "walk",
+          "reason": "agreed"
+        },
+        {
+          "cell": "E9",
+          "day": 2,
+          "hour": 12,
+          "fill": "#8AA7E5",
+          "refs": [
+            "S2:C18"
+          ],
+          "action": "book",
+          "reason": "agreed"
+        },
+        {
+          "cell": "F9",
+          "day": 3,
+          "hour": 12,
+          "fill": "#60A488",
+          "refs": [
+            "S2:C16"
+          ],
+          "action": "closed",
+          "reason": "agreed"
+        },
+        {
+          "cell": "G9",
+          "day": 4,
+          "hour": 12,
+          "fill": "#D4837A",
+          "refs": [
+            "S2:C17"
+          ],
+          "action": "walk",
+          "reason": "agreed"
+        },
+        {
+          "cell": "C10",
+          "day": 0,
+          "hour": 13,
+          "fill": "#60A488",
+          "refs": [
+            "S2:C16"
+          ],
+          "action": "closed",
+          "reason": "agreed"
+        },
+        {
+          "cell": "D10",
+          "day": 1,
+          "hour": 13,
+          "fill": "#8AA7E5",
+          "refs": [
+            "S2:C18"
+          ],
+          "action": "book",
+          "reason": "agreed"
+        },
+        {
+          "cell": "E10",
+          "day": 2,
+          "hour": 13,
+          "fill": "#D4837A",
+          "refs": [
+            "S2:C17"
+          ],
+          "action": "walk",
+          "reason": "agreed"
+        },
+        {
+          "cell": "F10",
+          "day": 3,
+          "hour": 13,
+          "fill": "#D4837A",
+          "refs": [
+            "S2:C17"
+          ],
+          "action": "walk",
+          "reason": "agreed"
+        },
+        {
+          "cell": "G10",
+          "day": 4,
+          "hour": 13,
+          "fill": "#60A488",
+          "refs": [
+            "S2:C16"
+          ],
+          "action": "closed",
+          "reason": "agreed"
+        },
+        {
+          "cell": "C11",
+          "day": 0,
+          "hour": 14,
+          "fill": "#D4837A",
+          "refs": [
+            "S2:C17"
+          ],
+          "action": "walk",
+          "reason": "agreed"
+        },
+        {
+          "cell": "D11",
+          "day": 1,
+          "hour": 14,
+          "fill": "#D4837A",
+          "refs": [
+            "S2:C17"
+          ],
+          "action": "walk",
+          "reason": "agreed"
+        },
+        {
+          "cell": "E11",
+          "day": 2,
+          "hour": 14,
+          "fill": "#60A488",
+          "refs": [
+            "S2:C16"
+          ],
+          "action": "closed",
+          "reason": "agreed"
+        },
+        {
+          "cell": "F11",
+          "day": 3,
+          "hour": 14,
+          "fill": "#60A488",
+          "refs": [
+            "S2:C16"
+          ],
+          "action": "closed",
+          "reason": "agreed"
+        },
+        {
+          "cell": "G11",
+          "day": 4,
+          "hour": 14,
+          "fill": "#8AA7E5",
+          "refs": [
+            "S2:C18"
+          ],
+          "action": "book",
+          "reason": "agreed"
+        },
+        {
+          "cell": "C12",
+          "day": 0,
+          "hour": 15,
+          "fill": "#D4837A",
+          "refs": [
+            "S2:C17"
+          ],
+          "action": "walk",
+          "reason": "agreed"
+        },
+        {
+          "cell": "D12",
+          "day": 1,
+          "hour": 15,
+          "fill": "#8AA7E5",
+          "refs": [
+            "S2:C18"
+          ],
+          "action": "book",
+          "reason": "agreed"
+        },
+        {
+          "cell": "E12",
+          "day": 2,
+          "hour": 15,
+          "fill": "#60A488",
+          "refs": [
+            "S2:C16"
+          ],
+          "action": "closed",
+          "reason": "agreed"
+        },
+        {
+          "cell": "F12",
+          "day": 3,
+          "hour": 15,
+          "fill": "#60A488",
+          "refs": [
+            "S2:C16"
+          ],
+          "action": "closed",
+          "reason": "agreed"
+        },
+        {
+          "cell": "G12",
+          "day": 4,
+          "hour": 15,
+          "fill": "#D4837A",
+          "refs": [
+            "S2:C17"
+          ],
+          "action": "walk",
+          "reason": "agreed"
+        },
+        {
+          "cell": "C13",
+          "day": 0,
+          "hour": 16,
+          "fill": "#D4837A",
+          "refs": [
+            "S2:C17"
+          ],
+          "action": "walk",
+          "reason": "agreed"
+        },
+        {
+          "cell": "D13",
+          "day": 1,
+          "hour": 16,
+          "fill": "#D4837A",
+          "refs": [
+            "S2:C17"
+          ],
+          "action": "walk",
+          "reason": "agreed"
+        },
+        {
+          "cell": "E13",
+          "day": 2,
+          "hour": 16,
+          "fill": "#8AA7E5",
+          "refs": [
+            "S2:C18"
+          ],
+          "action": "book",
+          "reason": "agreed"
+        },
+        {
+          "cell": "F13",
+          "day": 3,
+          "hour": 16,
+          "fill": "#ECC55C",
+          "refs": [
+            "S2:C19",
+            "S2:C20"
+          ],
+          "action": "check",
+          "reason": "conflict"
+        },
+        {
+          "cell": "G13",
+          "day": 4,
+          "hour": 16,
+          "fill": "#60A488",
+          "refs": [
+            "S2:C16"
+          ],
+          "action": "closed",
+          "reason": "agreed"
+        }
+      ]
+    }
+  ],
+  "review": 16,
+  "prompts": {
+    "desk": {
+      "A": "closed",
+      "B": "walk",
+      "C": "check",
+      "D": "book"
+    },
+    "rights": {
+      "可用": "walk",
+      "需约": "book",
+      "不可用": "closed",
+      "未知": "check"
+    }
+  },
+  "info": {
+    "model": {
+      "repo": "XHToken/Spark-X2.6-1.7B-GGUF",
+      "revision": "547ea7e236a6021ff027eab8e393f1bc38b6de81",
+      "file": "Spark-X2.6-1.7B-Q8_0.gguf",
+      "sha256": "8d96279c95ae2be111576f3f599880598be0922efee15069b4d7e4dd96ef6ed4",
+      "bytes": 1820113440
+    },
+    "platform": "win32-x64",
+    "harnessRef": "241b2d51e9c5c8c6a12287e90ab6e1eddf0f18a6",
+    "runtime": "f0a99aabf082d42a7eb5cb3a605e8909a60cb547",
+    "runtimeArchive": "ffee0456cdedf496a567ec07362069dc31032588b11d207207915b26d38159cf",
+    "device": "Vulkan0",
+    "hardware": "Vulkan0: NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+    "node": "v24.24.0",
+    "settings": {
+      "device": "Vulkan0",
+      "gpuLayers": 99,
+      "threads": 6,
+      "contextWindow": 4096,
+      "outputTokenLimit": 128,
+      "idleSeconds": 120
+    },
+    "params": {
+      "temperature": 0,
+      "seed": 20270104,
+      "max_tokens": 8,
+      "stream": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "cache_prompt": true
+    },
+    "reasoning": "off",
+    "slots": 1,
+    "cacheRamMiB": 128
+  }
+}

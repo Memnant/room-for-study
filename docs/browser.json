@@ -1,0 +1,28 @@
+{
+  "browser": "159.0.4402.78",
+  "offline": true,
+  "cells": 80,
+  "queryChecks": 180,
+  "queryMismatchesAgainstSample": 0,
+  "manualReviewChanged": 9,
+  "restored": true,
+  "keyboard": true,
+  "languages": [
+    "zh",
+    "en"
+  ],
+  "widths": [
+    320,
+    360,
+    390,
+    540,
+    768,
+    840,
+    1024,
+    1100,
+    1340
+  ],
+  "externalRequests": 0,
+  "pageErrors": 0,
+  "printPages": 1
+}

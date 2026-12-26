@@ -1,0 +1,581 @@
+{
+  "version": 1,
+  "sha256": "8bb7a2540f28320fd60f07bfaf6245c3342ef2767c0250b4975070ca5d338796",
+  "week": "2027-01-04",
+  "slots": 80,
+  "rooms": [
+    {
+      "name": "北楼 203",
+      "demo": true,
+      "dates": [
+        "2027-01-04",
+        "2027-01-05",
+        "2027-01-06",
+        "2027-01-07",
+        "2027-01-08"
+      ],
+      "legend": [
+        {
+          "id": "S1:C16",
+          "swatch": "B16",
+          "cell": "C16",
+          "fill": "#60A488",
+          "text": "不用提前登记，看见空位就坐。"
+        },
+        {
+          "id": "S1:C17",
+          "swatch": "B17",
+          "cell": "C17",
+          "fill": "#D4837A",
+          "text": "系里借去开会了，自习请换个时段。"
+        },
+        {
+          "id": "S1:C18",
+          "swatch": "B18",
+          "cell": "C18",
+          "fill": "#8AA7E5",
+          "text": "进门时请出示提前预约的凭证。"
+        },
+        {
+          "id": "S1:C19",
+          "swatch": "B19",
+          "cell": "C19",
+          "fill": "#ECC55C",
+          "text": "值班员还没排好班，能否进来请等通知。"
+        }
+      ],
+      "slots": [
+        {
+          "cell": "C6",
+          "day": 0,
+          "hour": 9,
+          "fill": "#60A488"
+        },
+        {
+          "cell": "D6",
+          "day": 1,
+          "hour": 9,
+          "fill": "#60A488"
+        },
+        {
+          "cell": "E6",
+          "day": 2,
+          "hour": 9,
+          "fill": "#D4837A"
+        },
+        {
+          "cell": "F6",
+          "day": 3,
+          "hour": 9,
+          "fill": "#8AA7E5"
+        },
+        {
+          "cell": "G6",
+          "day": 4,
+          "hour": 9,
+          "fill": "#60A488"
+        },
+        {
+          "cell": "C7",
+          "day": 0,
+          "hour": 10,
+          "fill": "#60A488"
+        },
+        {
+          "cell": "D7",
+          "day": 1,
+          "hour": 10,
+          "fill": "#D4837A"
+        },
+        {
+          "cell": "E7",
+          "day": 2,
+          "hour": 10,
+          "fill": "#8AA7E5"
+        },
+        {
+          "cell": "F7",
+          "day": 3,
+          "hour": 10,
+          "fill": "#8AA7E5"
+        },
+        {
+          "cell": "G7",
+          "day": 4,
+          "hour": 10,
+          "fill": "#60A488"
+        },
+        {
+          "cell": "C8",
+          "day": 0,
+          "hour": 11,
+          "fill": "#D4837A"
+        },
+        {
+          "cell": "D8",
+          "day": 1,
+          "hour": 11,
+          "fill": "#D4837A"
+        },
+        {
+          "cell": "E8",
+          "day": 2,
+          "hour": 11,
+          "fill": "#8AA7E5"
+        },
+        {
+          "cell": "F8",
+          "day": 3,
+          "hour": 11,
+          "fill": "#60A488"
+        },
+        {
+          "cell": "G8",
+          "day": 4,
+          "hour": 11,
+          "fill": "#ECC55C"
+        },
+        {
+          "cell": "C9",
+          "day": 0,
+          "hour": 12,
+          "fill": "#8AA7E5"
+        },
+        {
+          "cell": "D9",
+          "day": 1,
+          "hour": 12,
+          "fill": "#60A488"
+        },
+        {
+          "cell": "E9",
+          "day": 2,
+          "hour": 12,
+          "fill": "#60A488"
+        },
+        {
+          "cell": "F9",
+          "day": 3,
+          "hour": 12,
+          "fill": "#60A488"
+        },
+        {
+          "cell": "G9",
+          "day": 4,
+          "hour": 12,
+          "fill": "#D4837A"
+        },
+        {
+          "cell": "C10",
+          "day": 0,
+          "hour": 13,
+          "fill": "#8AA7E5"
+        },
+        {
+          "cell": "D10",
+          "day": 1,
+          "hour": 13,
+          "fill": "#60A488"
+        },
+        {
+          "cell": "E10",
+          "day": 2,
+          "hour": 13,
+          "fill": "#D4837A"
+        },
+        {
+          "cell": "F10",
+          "day": 3,
+          "hour": 13,
+          "fill": "#60A488"
+        },
+        {
+          "cell": "G10",
+          "day": 4,
+          "hour": 13,
+          "fill": "#ECC55C"
+        },
+        {
+          "cell": "C11",
+          "day": 0,
+          "hour": 14,
+          "fill": "#60A488"
+        },
+        {
+          "cell": "D11",
+          "day": 1,
+          "hour": 14,
+          "fill": "#8AA7E5"
+        },
+        {
+          "cell": "E11",
+          "day": 2,
+          "hour": 14,
+          "fill": "#60A488"
+        },
+        {
+          "cell": "F11",
+          "day": 3,
+          "hour": 14,
+          "fill": "#BC94D9"
+        },
+        {
+          "cell": "G11",
+          "day": 4,
+          "hour": 14,
+          "fill": "#D4837A"
+        },
+        {
+          "cell": "C12",
+          "day": 0,
+          "hour": 15,
+          "fill": "#ECC55C"
+        },
+        {
+          "cell": "D12",
+          "day": 1,
+          "hour": 15,
+          "fill": "#8AA7E5"
+        },
+        {
+          "cell": "E12",
+          "day": 2,
+          "hour": 15,
+          "fill": "#60A488"
+        },
+        {
+          "cell": "F12",
+          "day": 3,
+          "hour": 15,
+          "fill": "#D4837A"
+        },
+        {
+          "cell": "G12",
+          "day": 4,
+          "hour": 15,
+          "fill": "#60A488"
+        },
+        {
+          "cell": "C13",
+          "day": 0,
+          "hour": 16,
+          "fill": null
+        },
+        {
+          "cell": "D13",
+          "day": 1,
+          "hour": 16,
+          "fill": "#60A488"
+        },
+        {
+          "cell": "E13",
+          "day": 2,
+          "hour": 16,
+          "fill": "#D4837A"
+        },
+        {
+          "cell": "F13",
+          "day": 3,
+          "hour": 16,
+          "fill": "#8AA7E5"
+        },
+        {
+          "cell": "G13",
+          "day": 4,
+          "hour": 16,
+          "fill": "#8AA7E5"
+        }
+      ]
+    },
+    {
+      "name": "南楼 106",
+      "demo": true,
+      "dates": [
+        "2027-01-04",
+        "2027-01-05",
+        "2027-01-06",
+        "2027-01-07",
+        "2027-01-08"
+      ],
+      "legend": [
+        {
+          "id": "S2:C16",
+          "swatch": "B16",
+          "cell": "C16",
+          "fill": "#60A488",
+          "text": "只供本周的研讨班上课，不接待个人自习。"
+        },
+        {
+          "id": "S2:C17",
+          "swatch": "B17",
+          "cell": "C17",
+          "fill": "#D4837A",
+          "text": "不需要预约，带上书直接来就行。"
+        },
+        {
+          "id": "S2:C18",
+          "swatch": "B18",
+          "cell": "C18",
+          "fill": "#8AA7E5",
+          "text": "拿到预约码后才能来，请提前订位。"
+        },
+        {
+          "id": "S2:C19",
+          "swatch": "B19",
+          "cell": "C19",
+          "fill": "#ECC55C",
+          "text": "空位向大家开放，可以直接入座。"
+        },
+        {
+          "id": "S2:C20",
+          "swatch": "B20",
+          "cell": "C20",
+          "fill": "#ECC55C",
+          "text": "正在维修，这段时间暂停开放。"
+        }
+      ],
+      "slots": [
+        {
+          "cell": "C6",
+          "day": 0,
+          "hour": 9,
+          "fill": "#60A488"
+        },
+        {
+          "cell": "D6",
+          "day": 1,
+          "hour": 9,
+          "fill": "#8AA7E5"
+        },
+        {
+          "cell": "E6",
+          "day": 2,
+          "hour": 9,
+          "fill": "#60A488"
+        },
+        {
+          "cell": "F6",
+          "day": 3,
+          "hour": 9,
+          "fill": "#D4837A"
+        },
+        {
+          "cell": "G6",
+          "day": 4,
+          "hour": 9,
+          "fill": "#D4837A"
+        },
+        {
+          "cell": "C7",
+          "day": 0,
+          "hour": 10,
+          "fill": "#60A488"
+        },
+        {
+          "cell": "D7",
+          "day": 1,
+          "hour": 10,
+          "fill": "#60A488"
+        },
+        {
+          "cell": "E7",
+          "day": 2,
+          "hour": 10,
+          "fill": "#D4837A"
+        },
+        {
+          "cell": "F7",
+          "day": 3,
+          "hour": 10,
+          "fill": "#D4837A"
+        },
+        {
+          "cell": "G7",
+          "day": 4,
+          "hour": 10,
+          "fill": "#8AA7E5"
+        },
+        {
+          "cell": "C8",
+          "day": 0,
+          "hour": 11,
+          "fill": "#8AA7E5"
+        },
+        {
+          "cell": "D8",
+          "day": 1,
+          "hour": 11,
+          "fill": "#ECC55C"
+        },
+        {
+          "cell": "E8",
+          "day": 2,
+          "hour": 11,
+          "fill": "#D4837A"
+        },
+        {
+          "cell": "F8",
+          "day": 3,
+          "hour": 11,
+          "fill": "#8AA7E5"
+        },
+        {
+          "cell": "G8",
+          "day": 4,
+          "hour": 11,
+          "fill": "#8AA7E5"
+        },
+        {
+          "cell": "C9",
+          "day": 0,
+          "hour": 12,
+          "fill": "#D4837A"
+        },
+        {
+          "cell": "D9",
+          "day": 1,
+          "hour": 12,
+          "fill": "#D4837A"
+        },
+        {
+          "cell": "E9",
+          "day": 2,
+          "hour": 12,
+          "fill": "#8AA7E5"
+        },
+        {
+          "cell": "F9",
+          "day": 3,
+          "hour": 12,
+          "fill": "#60A488"
+        },
+        {
+          "cell": "G9",
+          "day": 4,
+          "hour": 12,
+          "fill": "#D4837A"
+        },
+        {
+          "cell": "C10",
+          "day": 0,
+          "hour": 13,
+          "fill": "#60A488"
+        },
+        {
+          "cell": "D10",
+          "day": 1,
+          "hour": 13,
+          "fill": "#8AA7E5"
+        },
+        {
+          "cell": "E10",
+          "day": 2,
+          "hour": 13,
+          "fill": "#D4837A"
+        },
+        {
+          "cell": "F10",
+          "day": 3,
+          "hour": 13,
+          "fill": "#D4837A"
+        },
+        {
+          "cell": "G10",
+          "day": 4,
+          "hour": 13,
+          "fill": "#60A488"
+        },
+        {
+          "cell": "C11",
+          "day": 0,
+          "hour": 14,
+          "fill": "#D4837A"
+        },
+        {
+          "cell": "D11",
+          "day": 1,
+          "hour": 14,
+          "fill": "#D4837A"
+        },
+        {
+          "cell": "E11",
+          "day": 2,
+          "hour": 14,
+          "fill": "#60A488"
+        },
+        {
+          "cell": "F11",
+          "day": 3,
+          "hour": 14,
+          "fill": "#60A488"
+        },
+        {
+          "cell": "G11",
+          "day": 4,
+          "hour": 14,
+          "fill": "#8AA7E5"
+        },
+        {
+          "cell": "C12",
+          "day": 0,
+          "hour": 15,
+          "fill": "#D4837A"
+        },
+        {
+          "cell": "D12",
+          "day": 1,
+          "hour": 15,
+          "fill": "#8AA7E5"
+        },
+        {
+          "cell": "E12",
+          "day": 2,
+          "hour": 15,
+          "fill": "#60A488"
+        },
+        {
+          "cell": "F12",
+          "day": 3,
+          "hour": 15,
+          "fill": "#60A488"
+        },
+        {
+          "cell": "G12",
+          "day": 4,
+          "hour": 15,
+          "fill": "#D4837A"
+        },
+        {
+          "cell": "C13",
+          "day": 0,
+          "hour": 16,
+          "fill": "#D4837A"
+        },
+        {
+          "cell": "D13",
+          "day": 1,
+          "hour": 16,
+          "fill": "#D4837A"
+        },
+        {
+          "cell": "E13",
+          "day": 2,
+          "hour": 16,
+          "fill": "#8AA7E5"
+        },
+        {
+          "cell": "F13",
+          "day": 3,
+          "hour": 16,
+          "fill": "#ECC55C"
+        },
+        {
+          "cell": "G13",
+          "day": 4,
+          "hour": 16,
+          "fill": "#60A488"
+        }
+      ]
+    }
+  ]
+}

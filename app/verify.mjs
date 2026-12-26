@@ -74,7 +74,7 @@ export function checkBoard(source,trace,board,text){
   assert.equal(board.review,counts.check)
   return {checked,counts,textRows:lines.length}
 }
-export async function verify(dir) {
+export async function verify(dir,{published=false}={}) {
   const file=f=>path.join(dir,f)
   const [source,trace,board]=await Promise.all(['source.json','trace.json','rooms.json'].map(f=>readJson(file(f))))
   assert.equal(await fileHash(file('input.xlsx')),source.sha256)
@@ -91,7 +91,8 @@ export async function verify(dir) {
     assert.equal(receipt.operation,step)
     for (const entry of [...receipt.inputs,...receipt.outputs]) {
       assert.equal(path.basename(entry.file),entry.file)
-      assert.equal(await fileHash(file(entry.file)),entry.sha256,'Receipt mismatch for '+entry.file)
+      const location=published && entry.file==='template.html'?path.join(home,'app/template.html'):file(entry.file)
+      assert.equal(await fileHash(location),entry.sha256,'Receipt mismatch for '+entry.file)
     }
   }
   return {...checkBoard(source,trace,board,text),embeddedBoard:true,receiptsVerified:true}

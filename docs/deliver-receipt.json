@@ -1,0 +1,102 @@
+{
+  "operation": "deliver",
+  "version": 1,
+  "parameters": {
+    "book": "input.xlsx",
+    "source": "source.json",
+    "trace": "trace.json",
+    "page": "template.html",
+    "data": "rooms.json",
+    "guide": "schedule.md",
+    "view": "index.html"
+  },
+  "inputs": [
+    {
+      "file": "input.xlsx",
+      "sha256": "8bb7a2540f28320fd60f07bfaf6245c3342ef2767c0250b4975070ca5d338796"
+    },
+    {
+      "file": "source.json",
+      "sha256": "7360735b9be08b368f3488793bb265507dd721f286d0e33329f1716e0d511bc5"
+    },
+    {
+      "file": "trace.json",
+      "sha256": "8433ca73738c967f252561832726ea94f6303b4d3edfbacf2fa3f8272963ec93"
+    },
+    {
+      "file": "template.html",
+      "sha256": "3fc8422ed6ca2ed38878e6a50435b4c3ba5cad594dc80e7f767589a66ba6c21a"
+    }
+  ],
+  "outputs": [
+    {
+      "file": "rooms.json",
+      "sha256": "001e9313c5c65fadfff1784ffb40c78303e82ec5db446d878f7b1c9db5e1a6dd"
+    },
+    {
+      "file": "schedule.md",
+      "sha256": "77e026fe2f045ac8494ce33a6622f625ee913213f80ca1a9b7b4e2142e90f1ba"
+    },
+    {
+      "file": "index.html",
+      "sha256": "58bb0892279923833fc389658dff71fca0e7b24da1f589faf759a60bb305ce0a"
+    }
+  ],
+  "executor": [
+    {
+      "file": "operations.json",
+      "sha256": "148743b9382b24f02859684177d87b00708468b410d685694a75bf473e41ae3e"
+    },
+    {
+      "file": "room.py",
+      "sha256": "c4184d6fe0ac6a120be55d63c84ca1aa4fbc2edea44364d1f6af22a5bf859962"
+    },
+    {
+      "file": "execute.py",
+      "sha256": "3dd7d8e2e7c4e91ccc5dfa19ea7cdd3baebbef6da26a5fd9b927ef0147fb8140"
+    },
+    {
+      "file": "tabular.py",
+      "sha256": "46b1fa14cfcc20257a5f0805a4e175a71117bf7b69f268427ac4eadb779ad9c7"
+    }
+  ],
+  "authorized": [
+    {
+      "operation": "deliver",
+      "tool": "read",
+      "files": [
+        "input.xlsx"
+      ]
+    },
+    {
+      "operation": "deliver",
+      "tool": "read",
+      "files": [
+        "source.json"
+      ]
+    },
+    {
+      "operation": "deliver",
+      "tool": "read",
+      "files": [
+        "trace.json"
+      ]
+    },
+    {
+      "operation": "deliver",
+      "tool": "read",
+      "files": [
+        "template.html"
+      ]
+    },
+    {
+      "operation": "deliver",
+      "tool": "write",
+      "files": [
+        "rooms.json",
+        "schedule.md",
+        "index.html"
+      ]
+    }
+  ]
+}
