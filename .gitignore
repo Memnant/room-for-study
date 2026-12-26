@@ -1,0 +1,14 @@
+node_modules/
+.venv/
+__pycache__/
+work/
+runs/
+.runtime/
+.env
+*.gguf
+*.log
+*.tmp
+.DS_Store
+*.pyc
+*.zip
+*.part
