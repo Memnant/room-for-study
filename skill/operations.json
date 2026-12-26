@@ -1,0 +1,138 @@
+{
+  "version": 1,
+  "script": "room.py",
+  "operations": {
+    "extract": {
+      "description": "Read visible room sheets, Excel date headers, static slot fills and their local legends.",
+      "function": "extract",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "book": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "book",
+          "source"
+        ],
+        "additionalProperties": false
+      },
+      "args": [
+        {
+          "parameter": "book",
+          "read": "path"
+        },
+        {
+          "parameter": "source"
+        }
+      ],
+      "reads": [
+        "book"
+      ],
+      "writes": [
+        "source"
+      ],
+      "result_file": "source",
+      "summary_fields": [
+        "slots",
+        "week"
+      ]
+    },
+    "deliver": {
+      "description": "Bind evidence to the unchanged input and write accessible room schedules.",
+      "function": "deliver",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "book": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1
+          },
+          "trace": {
+            "type": "string",
+            "minLength": 1
+          },
+          "page": {
+            "type": "string",
+            "minLength": 1
+          },
+          "data": {
+            "type": "string",
+            "minLength": 1
+          },
+          "guide": {
+            "type": "string",
+            "minLength": 1
+          },
+          "view": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "book",
+          "source",
+          "trace",
+          "page",
+          "data",
+          "guide",
+          "view"
+        ],
+        "additionalProperties": false
+      },
+      "args": [
+        {
+          "parameter": "book",
+          "read": "path"
+        },
+        {
+          "parameter": "source",
+          "read": "path"
+        },
+        {
+          "parameter": "trace",
+          "read": "path"
+        },
+        {
+          "parameter": "page",
+          "read": "path"
+        },
+        {
+          "parameter": "data"
+        },
+        {
+          "parameter": "guide"
+        },
+        {
+          "parameter": "view"
+        }
+      ],
+      "reads": [
+        "book",
+        "source",
+        "trace",
+        "page"
+      ],
+      "writes": [
+        "data",
+        "guide",
+        "view"
+      ],
+      "summary_fields": [
+        "slots",
+        "review",
+        "rooms"
+      ]
+    }
+  }
+}
