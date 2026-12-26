@@ -10,6 +10,7 @@ await verify(dir,{published:true})
 const extract=await read('extract-receipt'), deliver=await read('deliver-receipt')
 const trace=await read('trace'), source=await read('source')
 const run=await read('verified'), scores=await read('summary'), browser=await read('browser')
+const alternatives=await read('alternatives')
 const more=await readJson(path.join(home,'evaluation/release/phrase-trace.json'))
 const match=more.predictions.find(p=>p.id==='T23')
 const miss=scores.sentences.heldOut.errors.find(r=>r.id===match.id)
@@ -50,8 +51,9 @@ const answer=stage('answer','04','HANDOFF','North 203, both hours.',
   'The printed guide works without color. On the interactive board, choose English, use the arrow keys and press Enter to inspect a cell. This is a static timetable, with no live seat counts.',
   '<div class="actions">'+tag('index.html','Open the board →')+tag('print.pdf','One-page PDF')+tag('schedule.md','Text version')+'</div>'+
   '<div class="routing">'+source.rooms.map((r,i)=>'<div><h3>'+esc(r.name)+'</h3><code>E11 + E12 → B16 → C16</code><p lang="zh-Hans">'+esc(r.legend[0].text)+'</p><b class="big '+(i?'closed':'walk')+'">'+(i?'× Class only':'✓ Walk in')+'</b></div>').join('')+'</div>'+
-  '<p class="note">Try South D8 for an actual conflict. Or open the nine disagreements and mark the meeting notice closed. Session edits are reversible, and the saved scores never include them.</p>',
-  '<span>Tested offline in Edge '+esc(browser.browser)+'</span>'+tag('browser.json','Keyboard, print and screen checks ↗'))
+  '<p class="note"><b>What if you need to start an hour earlier?</b> At 13:00 on Wednesday no single room covers both hours. The board offers 14:00 in North 203 or 09:00 on Thursday in South 106. Both options keep the full two hours. You can return to your first request. '+tag('images/alternatives.png','See the choices ↗')+'</p>'+
+  '<p>Try South D8 for a conflict. Or open the nine disagreements and mark the meeting notice closed. The choices reflect your edits immediately. Reload to restore the original rules.</p>',
+  '<span>Tested offline in Edge '+esc(browser.browser)+'</span>'+tag('browser.json','Keyboard, print and screens ↗')+tag('alternatives.json',alternatives.original.switchedAndRestored+' selection and return checks ↗'))
 const scoreRow=(n,r)=>'<tr><td>'+n+'</td><td><strong>'+r.exact+' / '+r.total+'</strong></td><td>'+r.trueWalk+' / '+r.expectedWalk+'</td><td>'+r.falseWalk+'</td><td>'+r.deferred+'</td></tr>'
 const check=stage('check','05','VERIFICATION','What the board missed.',
   'The final pair deferred a nine-cell meeting block. Both prompts also made the same mistake on a separate cancellation notice.',

@@ -1,0 +1,45 @@
+{
+  "browser": "159.0.4402.78",
+  "offline": true,
+  "original": {
+    "valid": 180,
+    "matches": 38,
+    "empty": 142,
+    "overrun": 140,
+    "sameDay": 49,
+    "sameDayLater": 28,
+    "laterDates": 46,
+    "switchedAndRestored": 114
+  },
+  "afterReview": {
+    "valid": 180,
+    "matches": 21,
+    "empty": 159,
+    "overrun": 140,
+    "sameDay": 46,
+    "sameDayLater": 28,
+    "laterDates": 37,
+    "switchedAndRestored": 0
+  },
+  "originalRestored": true,
+  "nestedReturn": true,
+  "keyboard": true,
+  "widths": [
+    320,
+    360,
+    390,
+    430,
+    600,
+    830,
+    840,
+    1024,
+    1240
+  ],
+  "languages": [
+    "zh",
+    "en"
+  ],
+  "onePagePrint": true,
+  "requests": [],
+  "errors": []
+}

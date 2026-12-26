@@ -18,6 +18,14 @@ Download [index.html](https://raw.githubusercontent.com/Memnant/room-for-study/m
 4. Open **Disagreement 9**. The notice says a department has borrowed the room for a meeting. A reviewer can mark that one instruction **Closed** for its nine North slots. The change is marked and reversible. It affects this tab and its printout. Reloading restores the original. A review cannot create a new walk-in.
 5. Choose another interval. Only a room that allows walk-ins for **every selected hour** qualifies. Check the original notice before traveling. There are no live vacancy data, reservations or guarantees here.
 
+### Keep both hours
+
+Try Wednesday at **13:00 for 2 hours**. South works at 13:00 and North works at 14:00. Neither covers the whole request. The board offers Wednesday 14:00–16:00 in North 203 and Thursday 09:00–11:00 in South 106. Select one, inspect its source and return to the original request. Restrict a notice and the choices are calculated again.
+
+![Two same-length alternatives for a Wednesday request with no single room available throughout](docs/images/alternatives.png)
+
+The board shows up to two alternatives. It prefers a later start that day, otherwise the nearest earlier start, plus the earliest available slot on a later date that week. A two-hour request at 16:00 stays two hours even though the timetable stops at 17:00. The earlier version silently shortened that request.
+
 ## What ran locally
 
 This is an **Office files you can check** entry for [HER Hack-Astron #10](https://github.com/XHToken/spark-ace-harness/issues/7). A small Node.js runner uses the unmodified SparkACEHarness core at [241b2d5](https://github.com/XHToken/spark-ace-harness/tree/241b2d51e9c5c8c6a12287e90ab6e1eddf0f18a6). It imports the pinned internal modules directly. There is no second model, cloud endpoint or workbench requirement.
@@ -80,7 +88,7 @@ Use a **new** run directory every time. Output includes `index.html`, `schedule.
 - Official [XHToken/Spark-X2.6-1.7B-GGUF](https://huggingface.co/XHToken/Spark-X2.6-1.7B-GGUF/tree/547ea7e236a6021ff027eab8e393f1bc38b6de81) downloaded from Hugging Face after approval. Q8_0 SHA-256 `8d96279c95ae2be111576f3f599880598be0922efee15069b4d7e4dd96ef6ed4`.
 - Harness Windows runtime `runtime-v1`, commit `f0a99aabf082d42a7eb5cb3a605e8909a60cb547`. Pinned archive SHA-256 `ffee0456cdedf496a567ec07362069dc31032588b11d207207915b26d38159cf`.
 - 4,096 context, 6 threads, 99 requested GPU layers, one slot, 128 MiB cache, prompt caching on, reasoning off, temperature 0, seed 20270104. Runner output limit 128, each constrained request capped at eight tokens.
-- [One timed sample run](docs/verified.json) took **6.411 s** from the start of extraction to the final check, with a fresh local server. Inference time includes verifying the model file and starting and stopping the server. Downloads, process startup for Node, optional browser tests and demo generation are excluded. The OS file cache may be warm. Phase timings are rounded independently.
+- [The updated sample run](docs/verified.json) took **6.584 s** from the start of extraction to the final check, with a fresh local server. The [original submission](https://github.com/Memnant/room-for-study/blob/5559a68f97aaa15c47e5c5cad967c8a976c6059a/docs/verified.json) took 6.411 s. Inference time includes verifying the model file and starting and stopping the server. Downloads, process startup for Node, optional browser tests and demo generation are excluded. The OS file cache may be warm. Phase timings are rounded independently.
 
 ## Results and limits
 
@@ -97,7 +105,9 @@ Use a **new** run directory every time. Output includes `index.html`, `schedule.
 
 The first comparison deliberately gives a spreadsheet shortcut a perfect reading of North’s legend. **Sheet scoping** accounts for the difference between the meanings of the same fill. Spark is needed here to turn previously unmapped Chinese notices into actions. If a publisher already supplies reliable labels, use those directly.
 
-Seven of the 80 cells really require confirmation. The final pair also deferred a block of nine known closures. All [180 possible weekday intervals](docs/browser.json) returned the expected set of walk-in rooms. Only 38 had any match. Both a closure and a deferral exclude a room, so correct recommendations alone can hide classification errors. These 80 cells share nine notices. They are not 80 independent language tests.
+Seven of the 80 cells really require confirmation. The final pair also deferred a block of nine known closures. All [180 intervals within posted hours](docs/browser.json) returned the expected set of walk-in rooms. Only 38 had any match. Both a closure and a deferral exclude a room, so correct recommendations alone can hide classification errors. These 80 cells share nine notices.
+
+Of the 142 requests with no match, 49 had a same-length alternative on the same day, including 28 with a later start. Another 46 had one on a later date that week, with some overlap. The [alternative checks](docs/alternatives.json) cover those 180 intervals and 140 requests extending beyond 17:00, before and after restricting a notice. They also exercise 114 selection-and-return paths in the original state, plus a two-step return after a review.
 
 Both prompts can be wrong together. For T23 (a private event displaced prior bookings), both said to book. The correct instruction was to go elsewhere. Seven other errors in the 40-case set were excess deferrals. All fixtures and expected answers are synthetic and AI-assisted. A future test should use unseen, consented notices with independent readers, especially reversals and cancellations.
 

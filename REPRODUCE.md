@@ -46,7 +46,12 @@ To exercise the web UI locally, use Playwright 1.62.1 and an installed Edge brow
 npm install --no-save --package-lock=false --ignore-scripts playwright@1.62.1
 $env:BROWSER_CHANNEL = "msedge"
 node tests/browser.mjs docs print-check.pdf
+node tests/alternatives.mjs docs
 ```
+
+The second command compares the actual board with the pre-inference sample key across 5 days, 8 start times and 8 requested durations. It repeats that sweep after marking one notice for review. After a manual override, the originally suggested room can become unavailable. The nested return check then selects a different option and confirms that the first request is still recoverable. The checked-in [result](docs/alternatives.json) describes this synthetic sample.
+
+The first release and this update share the same input, extracted inventory and slot decisions. The original model and Harness panels linked by the contest post are retained as `02-spark.png` and `03-harness.png`. Fresh panels use the suffix `-updated`.
 
 The optional tour renders the saved run, original worksheet previews and measured scores as static HTML. It does not perform a new inference. The screenshot script captures the report and actual board, including the conflict dialog. These two commands overwrite the local tour and screenshot copies.
 

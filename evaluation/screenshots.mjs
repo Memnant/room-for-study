@@ -17,7 +17,7 @@ try {
     console.log(name,(await fs.stat(file)).size,'bytes')
   }
   await page.goto(pathToFileURL(path.join(dir,'tour.html')).href)
-  for (const [name,id] of [['01-input','input'],['02-spark','model'],['03-harness','harness'],['06-checks','check']]){
+  for (const [name,id] of [['01-input','input'],['02-spark-updated','model'],['03-harness-updated','harness'],['06-checks','check']]){
     await image(name,page.locator('#'+id))
   }
   await page.goto(pathToFileURL(path.join(dir,'index.html')).href)
@@ -31,5 +31,10 @@ try {
   await page.keyboard.press('Escape')
   await page.click('#language')
   await image('board-zh',page)
+  await page.selectOption('#hour','13')
+  assert.equal(await page.locator('#alternatives button').count(),2)
+  await image('alternatives-zh',page.locator('.hero'))
+  await page.click('#language')
+  await image('alternatives',page.locator('.hero'))
   assert.deepEqual(errors,[])
 } finally {await br.close()}

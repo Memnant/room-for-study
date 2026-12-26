@@ -657,10 +657,10 @@
     "setsExact": 180
   },
   "timingMs": {
-    "extract": 646,
-    "inference": 4842,
-    "deliver": 917,
-    "verify": 7,
-    "total": 6411
+    "extract": 488,
+    "inference": 5157,
+    "deliver": 926,
+    "verify": 12,
+    "total": 6584
   }
 }

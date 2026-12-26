@@ -23,6 +23,7 @@ header,header nav,.brand,.row,.tools,.actions,.mode,.line,.inline,.heading,foote
 header,.row,.tools,.heading,footer{justify-content:space-between}
 header{min-height:82px;gap:12px}
 header nav,.brand,.line,.actions,.inline{gap:10px}
+#language{white-space:nowrap}
 h1{font-size:1.56rem;letter-spacing:.02em;line-height:1.12}
 .sub{font-size:.76rem;letter-spacing:.135em;font-weight:700;text-transform:uppercase;color:var(--quiet)}
 .tag{font-size:.85rem;border:1px solid #aebfda;color:#2a446a;border-radius:6px;font-weight:600;padding:3px 7px}
@@ -37,6 +38,17 @@ select{border-radius:8px;border:1px solid #a0b5d5;background:#fff;color:var(--in
 .answer{background:#1649d2;position:relative;gap:5px;isolation:isolate}
 .answer>.emblem{position:absolute;right:4%;top:10%;height:85%;max-width:34%;opacity:.16;z-index:-1}
 .answer .kicker{color:#f3f7ff;letter-spacing:.03em;display:flex;align-items:center;gap:8px;font-weight:650}
+.answer [role=status]{display:grid;gap:5px}
+#back{align-self:flex-start;margin-top:5px;background:transparent;color:white;border-color:#ffffffa6;min-height:40px}
+#back svg{transform:rotate(180deg)}
+#back:focus-visible,.query select:focus-visible{outline-color:var(--amber)}
+#alternatives{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:8px;padding:9px;background:white;border:1px solid var(--hair);border-top:0;border-radius:0 0 18px 18px}
+.choice{justify-content:space-between;text-align:left;min-width:0;color:var(--ink);background:#f0f5ff;border-color:#d0ddfb}
+.choice:hover{border-color:var(--blue);background:#e2ebff}
+.choice span{display:block;overflow-wrap:anywhere}
+.choice .when{font-size:.9rem;color:#18419d}
+.choice .where{font-size:1.08rem}
+body[data-mode="mono"] #alternatives{filter:grayscale(1)}
 #result{font-size:clamp(26px,2.5vw,40px);font-weight:760;letter-spacing:.01em;line-height:1.36;overflow-wrap:anywhere}
 #exp{color:white;font-size:.97rem}
 .tools{gap:12px;margin:21px 0 13px;flex-wrap:wrap}
@@ -172,12 +184,13 @@ body[lang="en"] .cell{font-size:.74rem}
 :root{font-size:11pt;background:white}
 body,main,header,footer{width:100%;max-width:none;margin:0}
 header{min-height:12mm}
-nav,.mode,.tools,.query,.emblem,.panel,.sub,#guide,footer button,.skip,dialog{display:none!important}
+nav,.mode,.tools,.query,.emblem,.panel,.sub,#guide,#alternatives,#back,footer button,.skip,dialog{display:none!important}
 header nav{display:none}
 .week,.printNote{display:block!important}
 .hero,.answer,article{background:white!important;border:0!important;color:black!important;padding:0}
 .hero{display:block}
 .answer{gap:4px;display:flex;flex-direction:row;justify-content:flex-start;align-items:center;gap:16px;margin:3mm 0 4mm}
+.answer [role=status]{display:contents}
 .answer *{color:black!important}
 #result{font-size:16pt}
 .boards{grid-template-columns:1fr 1fr;gap:5mm}
@@ -210,12 +223,16 @@ footer{margin-top:2mm;font-size:9pt}
 <label><span id="hourLab"></span><select id="hour"></select></label>
 <label><span id="lengthLab"></span><select id="length"></select></label>
 </div></div>
-<div class="answer" role="status" aria-live="polite" aria-atomic="true">
+<div class="answer">
 <svg class="emblem" viewBox="0 0 140 120" aria-hidden="true"><g stroke="white" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 105V15h67v43M4 105h122M27 17l38 14v74H27zm26 48v5m23 5 13 13 39-46"/></g></svg>
+<div role="status" aria-live="polite" aria-atomic="true">
 <div id="summary" class="kicker"></div>
 <p id="result"></p>
 <p id="exp"></p>
 </div>
+<button id="back" type="button" hidden></button>
+</div>
+<div id="alternatives" role="group" hidden></div>
 </section>
 <section aria-labelledby="boardTitle">
 <div class="tools">
@@ -267,7 +284,7 @@ function icon(name,w=18){
 }
 const originals=new Map(board.rooms.flatMap(r=>r.legend.map(l=>[l.id,l])))
 const edits=new Map()
-let en=false,mode='words',day=2,hour=14,length=2
+let en=false,mode='words',day=2,hour=14,length=2,previous=null
 const zh=(a,b)=>en?b:a
 const t=h=>String(h).padStart(2,'0')+':00'
 const weekDay=d=>zh('周'+'一二三四五'[d],['Mon','Tue','Wed','Thu','Fri'][d])
@@ -291,8 +308,43 @@ const range=(len,f)=>Array.from({length:len},(_,i)=>f(i))
 function filters(){
   optionList('day',range(5,i=>[i,weekDay(i)+' · '+date(i)]),day)
   optionList('hour',range(8,i=>[i+9,t(i+9)]),hour)
-  length=Math.min(length,17-hour)
-  optionList('length',range(17-hour,i=>[i+1,(i+1)+zh(' 小时',' hr')]),length)
+  optionList('length',range(8,i=>[i+1,(i+1)+zh(' 小时',' hr')]),length)
+}
+// Every hour must be accounted for in one room, including after manual review.
+function assess(room,d,h){
+  const slots=room.slots.filter(s=>s.day===d&&s.hour>=h&&s.hour<h+length)
+  const issue=slots.find(s=>action(s)!=='walk')
+  return {ok:slots.length===length&&!issue,issue,target:issue||slots[0]}
+}
+function choices(){
+  const windows=[]
+  for(let d=day;d<5;d++)for(let h=9;h+length<=17;h++){
+    if(d===day&&h===hour)continue
+    const rooms=board.rooms.filter(r=>assess(r,d,h).ok)
+    if(rooms.length)windows.push({d,h,rooms})
+  }
+  const same=windows.filter(w=>w.d===day)
+  // Prefer the next equal-length slot that day, then the nearest earlier one.
+  return [same.find(w=>w.h>hour)||same.at(-1),windows.find(w=>w.d>day)].filter(Boolean)
+}
+const where=({h,rooms})=>t(h)+'–'+t(h+length)+' · '+rooms.map(r=>r.name).join(' / ')
+function alternative(entry){
+  const {d,h}=entry
+  const when=d!==day?zh('本周稍后','Later this week'):h>hour?zh('同日稍后','Later that day'):zh('同日较早','Earlier that day')
+  const b=button('',()=>{
+    if(!previous)previous={day,hour}
+    day=d
+    hour=h
+    render()
+    $('back').focus()
+  },'choice')
+  b.dataset.day=d
+  b.dataset.hour=h
+  const text=el('span')
+  text.append(el('span','when',when+' · '+weekDay(d)+' '+date(d)),
+    el('span','where',where(entry)))
+  b.append(text,icon('arrow'))
+  return b
 }
 function button(txt,fn,cls){
   const b=el('button',cls,txt)
@@ -355,15 +407,15 @@ function evidence(room,slot){
   open(room.name+' · '+label(a),slot.cell+'  /  '+weekDay(slot.day)+'  '+date(slot.day)+'  '+notation(slot),nodes)
 }
 function renderRoom(room,i){
-  const shown=room.slots.filter(s=>s.day===day&&s.hour>=hour&&s.hour<hour+length)
-  const issue=shown.find(s=>action(s)!=='walk')
-  const state=issue? action(issue):'walk'
+  const {ok,issue,target}=assess(room,day,hour)
+  const outside=hour+length>17
+  const state=outside?'check':issue?action(issue):'walk'
   const card=el('article')
   const heading=el('div','heading')
   const name=el('div','inline')
   name.append(el('span','sheet','0'+(i+1)),el('h3','',room.name))
   const badge=el('span','badge '+state)
-  const tag=issue?t(issue.hour)+' '+label(state):length+zh(' 小时均可',' hr walk-in')
+  const tag=outside?zh('17:00 后未列','Ends at 17:00'):issue?t(issue.hour)+' '+label(state):length+zh(' 小时均可',' hr walk-in')
   badge.append(icon(state),tag)
   heading.append(name,badge)
   const table=el('table')
@@ -379,13 +431,13 @@ function renderRoom(room,i){
   const body=el('tbody')
   for(let h=9;h<17;h++) {
     const row=el('tr')
-    const th=el('th',h>=hour&&h<hour+length?'hot':'',t(h))
+    const th=el('th',!outside&&h>=hour&&h<hour+length?'hot':'',t(h))
     th.scope='row'
     row.append(th)
     for(let d=0;d<5;d++){
       const s=room.slots.find(s=>s.day===d&&s.hour===h)
       const a=action(s),td=el('td')
-      const selected=d===day&&h>=hour&&h<hour+length
+      const selected=!outside&&d===day&&h>=hour&&h<hour+length
       const cell=button('',()=>evidence(room,s),'cell '+a+(selected?' picked':'')+(edits.has(s.refs[0])?' touched':''))
       cell.id='b'+i+'-'+s.cell
       cell.dataset.status=a
@@ -417,14 +469,14 @@ function renderRoom(room,i){
     body.append(row)
   }
   table.append(cap,head,body)
-  const cite=el('div','cite'),target=issue||shown[0]
+  const cite=el('div','cite')
   const labelRef=target.cell+(target.refs.length?' → '+target.refs.map(x=>originals.get(x).cell).join('/'):'')
   const link=button(labelRef,()=>evidence(room,target))
   link.setAttribute('aria-label',room.name+' '+labelRef+zh('，查看原文',' open notice'))
   const text=target.refs.length===1?originals.get(target.refs[0]).text:why(reason(target))
   cite.append(link,el('p','',text))
   card.append(heading,table,cite)
-  return {card,ok:!issue}
+  return {card,ok}
 }
 
 function review(){
@@ -511,7 +563,9 @@ function render(){
   $('hourLab').textContent=zh('开始时间','Start')
   $('lengthLab').textContent=zh('时长','Stay')
   $('boardTitle').textContent=zh('一周时段','Week view')
-  $('boardHint').textContent=zh('黑框标出所选时段。点格子或用方向键和回车查原文。','Outlined slots are selected. Click or use arrows and Enter.')
+  const outside=hour+length>17
+  $('boardHint').textContent=outside?zh('时段不完整，未框选。点格子查看原文。','Outside the timetable. Select a cell to read its notice.'):
+    zh('黑框标出所选时段。点格子或用方向键和回车查原文。','Outlined slots are selected. Click or use arrows and Enter.')
   $('modes').setAttribute('aria-label',zh('显示方式','Display mode'))
   $('disclaimer').textContent=zh('只看静态开放规则，不代表实时余座。出发前请核对原文和现场通知。','Static rules only. Check the original notices and availability before you go.')
   $('proof').replaceChildren(zh('查看本地运行记录','Local run details'),icon('arrow',16))
@@ -519,13 +573,24 @@ function render(){
   const panels=board.rooms.map(renderRoom)
   $('boards').replaceChildren(...panels.map(r=>r.card))
   const good=board.rooms.filter((_,i)=>panels[i].ok)
-  $('summary').replaceChildren(icon('clock'),interval()+' · '+zh('无需预约','No booking'))
-  $('result').textContent=good.length?good.map(r=>r.name).join(' / '):zh('暂无匹配教室','No match')
+  const options=good.length?[]:choices()
+  $('alternatives').replaceChildren(...options.map(alternative))
+  $('alternatives').hidden=!options.length
+  $('alternatives').setAttribute('aria-label',zh('选择等长时段','Choose another slot of the same length'))
+  $('back').hidden=!previous
+  if(previous)$('back').replaceChildren(icon('arrow'),zh('返回原查询','Back to original time'))
+  $('summary').replaceChildren(icon('clock'),interval()+' · '+(outside?length+zh(' 小时',' hr'):zh('无需预约','No booking')))
+  $('result').textContent=outside?zh('超出时段表范围','Outside posted hours'):
+    good.length?good.map(r=>r.name).join(' / '):zh('暂无匹配教室','No match')
+  const other=options.length?zh('下方时段可连续自习 '+length+' 小时。','Choose another '+length+'-hour slot below.'):
+    zh('从所选日到周五，暂无连续 '+length+' 小时可直接去的教室。','No '+length+'-hour walk-in slot from this day through Friday.')
   $('exp').textContent=good.length?zh('连续 '+length+' 小时都可直接去。请先核对原文。',
     'All '+length+' selected hour'+(length===1?' is':'s are')+' walk-in. Check the notices below.'):
-    zh('没有教室在所选时段全程可直接去。试试调整时间。','No room offers walk-in access for this whole interval. Try another time.')
+    (outside?zh('只列到 17:00。','The schedule ends at 17:00. '):'')+other
   setMode()
   review()
+  if(options.length)$('printNote').append(zh('  等长备选 · ','  Alternatives · '),
+    options.map(o=>weekDay(o.d)+' '+date(o.d)+' '+where(o)).join(' / '))
 }
 $('dismiss').onclick=()=>$('details').close()
 $('details').addEventListener('click',e=>{
@@ -535,9 +600,17 @@ $('details').addEventListener('click',e=>{
 $('language').onclick=()=>{en=!en;render()}
 $('reset').onclick=()=>{edits.clear();render();$('reviewTitle').tabIndex=-1;$('reviewTitle').focus()}
 $('proof').onclick=showProof
+$('back').onclick=()=>{
+  day=previous.day
+  hour=previous.hour
+  previous=null
+  render()
+  $('hour').focus()
+}
 $('print').onclick=()=>window.print()
 for(const b of document.querySelectorAll('#modes button')) b.onclick=()=>{mode=b.dataset.mode;setMode()}
 for (const id of ['day','hour','length']) $(id).onchange=()=>{
+  previous=null
   day=Number($('day').value)
   hour=Number($('hour').value)
   length=Number($('length').value)
