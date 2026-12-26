@@ -21,17 +21,17 @@
     },
     {
       "file": "trace.json",
-      "sha256": "962f0cfe990f1ee49228b25183a8c9f248464272aa83cb751b1df62fa62773ad"
+      "sha256": "b80a584790f60337d21daa0d6420b7215a08cd604cdd12cdd713bb718bbef1cf"
     },
     {
       "file": "template.html",
-      "sha256": "50d9618354d3131b753f6c3295f4714a5ac6f7e3ec8a100f737dd87b4d80ea3a"
+      "sha256": "e59bac0c18a2fda032c6ac15ca7686bda2b6483734407686760ac636bce69f91"
     }
   ],
   "outputs": [
     {
       "file": "rooms.json",
-      "sha256": "97ab5b8aebabbfb12b7e04cfffcd0ea6cd9d9442d8fc7246c05fb7d6a5fdd50d"
+      "sha256": "423c64f6b8d1bcac2c30906a694ccfe8bf1b552add3b004206d0f26adb6a7547"
     },
     {
       "file": "schedule.md",
@@ -39,7 +39,7 @@
     },
     {
       "file": "index.html",
-      "sha256": "9ff9d7dd77622e5358116cf766b2e5edaf8f722942e9a0000b5e8ea7738cd147"
+      "sha256": "2a7fa252e71ebad38aa98404ceb61274fbdb3c84fcadaa50136470570d6f4f39"
     }
   ],
   "executor": [
@@ -49,7 +49,7 @@
     },
     {
       "file": "room.py",
-      "sha256": "c4184d6fe0ac6a120be55d63c84ca1aa4fbc2edea44364d1f6af22a5bf859962"
+      "sha256": "9571d6c3e891f6138eebc7928d627605c78b77f904c2976df0c8553d169dfbac"
     },
     {
       "file": "execute.py",

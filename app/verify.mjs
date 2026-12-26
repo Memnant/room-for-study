@@ -3,6 +3,7 @@ import fs from 'node:fs/promises'
 import assert from 'node:assert/strict'
 import {fileHash,readJson,params,model,harnessRef,home} from './spark.mjs'
 import {prompts,decide} from './interpret.mjs'
+import {sourceFiles,outputFiles} from './harness.mjs'
 
 const names={walk:'可直接去',book:'须预约',closed:'不开放',check:'待确认'}
 const reason={agreed:'两次判断一致',unclear:'原文未给出确定安排',disagree:'模型两次判断有分歧',
@@ -74,6 +75,23 @@ export function checkBoard(source,trace,board,text){
   assert.equal(board.review,counts.check)
   return {checked,counts,textRows:lines.length}
 }
+// Compare the complete inventory with the operation contract. A subset of
+// correct files does not account for the whole delivery.
+function checkInventory(receipt,step,contract) {
+  const files=step==='extract'?sourceFiles:outputFiles
+  assert.equal(receipt.operation,step)
+  assert.equal(receipt.version,contract.version)
+  assert.deepEqual(receipt.parameters,files,step+' parameter list')
+  const permitted=receipt.authorized
+  assert.ok(permitted.every(p=>p.operation===step&&['read','write'].includes(p.tool)))
+  for(const [tool,list] of [['read','inputs'],['write','outputs']]){
+    const expected=contract.operations[step][tool+'s'].map(k=>files[k]).sort()
+    const recorded=receipt[list].map(e=>e.file).sort()
+    const allowed=permitted.filter(p=>p.tool===tool).flatMap(p=>p.files).sort()
+    assert.deepEqual(recorded,expected,step+' '+list+' inventory')
+    assert.deepEqual(allowed,expected,step+' '+tool+' authorizations')
+  }
+}
 export async function verify(dir,{published=false}={}) {
   const file=f=>path.join(dir,f)
   const [source,trace,board]=await Promise.all(['source.json','trace.json','rooms.json'].map(f=>readJson(file(f))))
@@ -86,9 +104,10 @@ export async function verify(dir,{published=false}={}) {
   assert.deepEqual(JSON.parse(found[1]),board,'Embedded data mismatch')
   assert.ok(!found[1].includes('<'))
   assert.ok(page===template.replace('@@BOARD@@',()=>found[1]),'Changed template')
+  const contract=await readJson(path.join(home,'skill/operations.json'))
   for (const step of ['extract','deliver']) {
     const receipt=await readJson(file(step+'-receipt.json'))
-    assert.equal(receipt.operation,step)
+    checkInventory(receipt,step,contract)
     for (const entry of [...receipt.inputs,...receipt.outputs]) {
       assert.equal(path.basename(entry.file),entry.file)
       const location=published && entry.file==='template.html'?path.join(home,'app/template.html'):file(entry.file)

@@ -12,11 +12,14 @@ See [the main setup](README.md#reproduce-on-windows) first. The reader consumes 
 | C5:G5 | Excel serial dates, Monday through Friday in the 1900 system, year 2000 or later |
 | B6:B13 | Hour labels from 09:00–10:00 to 16:00–17:00 |
 | C6:G13 | Empty cells with static solid RGB fills. Missing or unsupported fills are flagged. |
+| B14 and H5 | Leave both blank. A ninth hour or a sixth day starting there would fall outside the supported grid. |
 | B16:B23, C16:C23 | Local swatch and a one-line Chinese instruction up to 240 characters. Both must be present for a used row. |
 
 Edit a **copy** in Excel and keep the layout intact. Use explicit RGB, not theme swatches. Avoid inherited formatting. Conditional formats, merged cells, table parts, hidden rows or columns and drawings are rejected. Formulas at data coordinates are rejected. Other notes outside the defined coordinates are not interpreted. The parser targets ordinary trusted workbooks under 8 MB, not full Excel semantics. If a different editor changes how fills or rows are serialized, inspect the inventory before relying on it.
 
 Each public file under `docs` describes the supplied sample only. Keep private runs in a separate local folder. The report script expects exactly this sample and its answer key. Do not use the sample evaluation as a quality guarantee on another workbook.
+
+Use a single meaning for every cell linked to one swatch on a sheet. A notice that means walk-in at 14:00 but booking at 15:00 needs two distinct swatches and instructions, or one instruction to check with the publisher. One pair of answers applies to the whole notice. Identical sentences across sheets share the two model calls, but the swatch lookup stays local to each sheet.
 
 ## How to inspect the checks
 
@@ -27,6 +30,8 @@ Each public file under `docs` describes the supplied sample only. Keep private r
 - Only the runner uses the language model. [The Python skill](skill/room.py) extracts static inputs and reproduces decisions from the raw replies. [The Node verifier](app/verify.mjs) recomputes cell bindings and compares the text rows and HTML payload with the separate JSON schedule. Both use the extracted inventory. This is a cross-check of mapping and delivery, not a second independent Excel parser.
 - [Executor tests](tests/engine.test.mjs) include a mid-approval edit to a scratch copy, a stale inventory, changed output labels, a missing cell, a missing line, an altered HTML file, invalid responses, an empty Markdown file and a date without a source. [Browser tests](tests/browser.mjs) check DOM labels and query results separately against the supplied key.
 - `docs/source.json` retains the exact Windows newlines of the Harness executor. The published copy omits the duplicated blank template. Its receipt is checked against `app/template.html`. A fresh run stores its own template.
+
+- For each receipt the verifier checks that the named inputs, outputs and authorized reads and writes cover exactly the operation defined in the local contract. It checks each input and output against the saved files.
 
 ## Optional commands
 
@@ -47,6 +52,8 @@ npm install --no-save --package-lock=false --ignore-scripts playwright@1.62.1
 $env:BROWSER_CHANNEL = "msedge"
 node tests/browser.mjs docs print-check.pdf
 node tests/alternatives.mjs docs
+node tests/reasons.mjs docs
+& $env:SPARK_PYTHON -I -B -X utf8 tests/layout.py
 ```
 
 The second command compares the actual board with the pre-inference sample key across 5 days, 8 start times and 8 requested durations. It repeats that sweep after marking one notice for review. After a manual override, the originally suggested room can become unavailable. The nested return check then selects a different option and confirms that the first request is still recoverable. The checked-in [result](docs/alternatives.json) describes this synthetic sample.
@@ -59,6 +66,8 @@ The optional tour renders the saved run, original worksheet previews and measure
 node evaluation/tour.mjs
 node evaluation/screenshots.mjs
 ```
+
+The reasons check ranks the saved states independently, compares each card and opens the evidence for two Tuesday intervals. The Python layout tests edit temporary copies. They check B14 and H5 on each sheet and confirm that a note outside the grid still works.
 
 ## Review an error
 

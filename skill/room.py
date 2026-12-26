@@ -108,6 +108,13 @@ def read_room(sheet, name, idx, strings, styles):
 
     if value("B3") != name:
         raise ValueError(f"{name}: room in B3 must match sheet name")
+    # A pasted sixth day or ninth time row must not silently disappear.
+    for address in ("H5", "B14"):
+        if value(address):
+            raise ValueError(
+                f"{name}!{address}: extra grid header. "
+                "Use only Monday to Friday, 09:00–17:00, and keep H5 and B14 blank."
+            )
     dates = []
     for col in DAYS:
         serial = value(col+"5")

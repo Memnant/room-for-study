@@ -26,6 +26,14 @@ Try Wednesday at **13:00 for 2 hours**. South works at 13:00 and North works at 
 
 The board shows up to two alternatives. It prefers a later start that day, otherwise the nearest earlier start, plus the earliest available slot on a later date that week. A two-hour request at 16:00 stays two hours even though the timetable stops at 17:00. The earlier version silently shortened that request.
 
+### When the first unknown hides a later booking rule
+
+Try **Tuesday at 11:00 for one hour**. Both rooms need clarification at D8. Keep the start time and select **four hours**. Even if both rooms opened at 11:00, North requires a booking at 14:00 (D11) and South at 13:00 (D10). The room cards now lead to those notices. Select a citation to inspect its exact cell and local legend. D8 stays marked for review.
+
+![For a four-hour visit, the cards identify later booking requirements in North and South](docs/images/reasons.png)
+
+Of the 142 in-range requests with no walk-in match, 84 had a known restriction in every room. For the other 58, the board names the rooms where confirming the uncertain hours could still help. Showing the first known restriction ahead of an earlier question changed 46 cards across 43 searches. All 38 successful searches kept the same rooms. The [offline checks](docs/reasons.json) cover 180 queries and 360 cards in each language. They assess how the board explains its saved decisions.
+
 ## What ran locally
 
 This is an **Office files you can check** entry for [HER Hack-Astron #10](https://github.com/XHToken/spark-ace-harness/issues/7). A small Node.js runner uses the unmodified SparkACEHarness core at [241b2d5](https://github.com/XHToken/spark-ace-harness/tree/241b2d51e9c5c8c6a12287e90ab6e1eddf0f18a6). It imports the pinned internal modules directly. There is no second model, cloud endpoint or workbench requirement.
@@ -88,7 +96,7 @@ Use a **new** run directory every time. Output includes `index.html`, `schedule.
 - Official [XHToken/Spark-X2.6-1.7B-GGUF](https://huggingface.co/XHToken/Spark-X2.6-1.7B-GGUF/tree/547ea7e236a6021ff027eab8e393f1bc38b6de81) downloaded from Hugging Face after approval. Q8_0 SHA-256 `8d96279c95ae2be111576f3f599880598be0922efee15069b4d7e4dd96ef6ed4`.
 - Harness Windows runtime `runtime-v1`, commit `f0a99aabf082d42a7eb5cb3a605e8909a60cb547`. Pinned archive SHA-256 `ffee0456cdedf496a567ec07362069dc31032588b11d207207915b26d38159cf`.
 - 4,096 context, 6 threads, 99 requested GPU layers, one slot, 128 MiB cache, prompt caching on, reasoning off, temperature 0, seed 20270104. Runner output limit 128, each constrained request capped at eight tokens.
-- [The updated sample run](docs/verified.json) took **6.584 s** from the start of extraction to the final check, with a fresh local server. The [original submission](https://github.com/Memnant/room-for-study/blob/5559a68f97aaa15c47e5c5cad967c8a976c6059a/docs/verified.json) took 6.411 s. Inference time includes verifying the model file and starting and stopping the server. Downloads, process startup for Node, optional browser tests and demo generation are excluded. The OS file cache may be warm. Phase timings are rounded independently.
+- [The current sample run](docs/verified.json) took **9.227 s** from the start of extraction to the final check, with a fresh local server. The [previous board](https://github.com/Memnant/room-for-study/blob/1cb3f1690ef66e8255ff8ea45816cbec4d17d363/docs/verified.json) recorded 6.584 s. The [original submission](https://github.com/Memnant/room-for-study/blob/5559a68f97aaa15c47e5c5cad967c8a976c6059a/docs/verified.json) took 6.411 s. Inference time includes verifying the model file and starting and stopping the server. Downloads, process startup for Node, optional browser tests and demo generation are excluded. The OS file cache may be warm. Phase timings are rounded independently. These are individual observations. The latest run reproduced all 18 answers and took longer.
 
 ## Results and limits
 

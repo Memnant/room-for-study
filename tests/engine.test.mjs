@@ -84,6 +84,20 @@ test('Fresh replay → 80 slots, conflicting legends, a blank and an unusual fil
   const report=await verify(dir)
   assert.equal(report.checked,80)
   assert.equal(record.outputs.length,3)
+  // Keep the delivered files intact. The two receipts must describe them all.
+  for(const [op,issue] of [
+    [r=>r.outputs.pop(),/outputs inventory/],
+    [r=>r.inputs.push(r.inputs[0]),/inputs inventory/],
+    [r=>r.authorized.pop(),/write authorizations/],
+    [r=>r.parameters.view='elsewhere.html',/parameter list/]
+  ]){
+    const incomplete=structuredClone(record)
+    op(incomplete)
+    await fs.writeFile(file(dir,'deliver-receipt.json'),JSON.stringify(incomplete))
+    await assert.rejects(verify(dir),issue)
+  }
+  await fs.writeFile(file(dir,'deliver-receipt.json'),JSON.stringify(record))
+  assert.deepEqual(await verify(dir),report)
   const board=await readJson(file(dir,'rooms.json'))
   const md=await fs.readFile(file(dir,'schedule.md'),'utf8')
   const get=(i,addr)=>board.rooms[i].slots.find(x=>x.cell===addr)

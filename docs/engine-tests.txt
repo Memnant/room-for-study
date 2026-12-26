@@ -1,9 +1,9 @@
-✔ Two valid readings are needed, including a matching prompt and normal stop (0.822ms)
-✔ Two calls per distinct sentence. The model cannot see locations or fills (0.195ms)
-✔ Harness refuses a changed input after preparation, before write (467.48ms)
-✔ Real delivery checks reject empty notes and ungrounded dates (3.7858ms)
-✔ Fresh replay → 80 slots, conflicting legends, a blank and an unusual fill (1396.753ms)
-✔ The renderer re-reads the workbook, even if an inventory is edited before the next prepare (1373.2456ms)
+✔ Two valid readings are needed, including a matching prompt and normal stop (0.8079ms)
+✔ Two calls per distinct sentence. The model cannot see locations or fills (0.1997ms)
+✔ Harness refuses a changed input after preparation, before write (487.2072ms)
+✔ Real delivery checks reject empty notes and ungrounded dates (3.4264ms)
+✔ Fresh replay → 80 slots, conflicting legends, a blank and an unusual fill (1527.3951ms)
+✔ The renderer re-reads the workbook, even if an inventory is edited before the next prepare (1480.7317ms)
 ℹ tests 6
 ℹ suites 0
 ℹ pass 6
@@ -11,4 +11,4 @@
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 3308.7699
+ℹ duration_ms 3566.6365

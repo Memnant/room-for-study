@@ -313,7 +313,9 @@ function filters(){
 // Every hour must be accounted for in one room, including after manual review.
 function assess(room,d,h){
   const slots=room.slots.filter(s=>s.day===d&&s.hour>=h&&s.hour<h+length)
-  const issue=slots.find(s=>action(s)!=='walk')
+  // Resolving an unknown cannot remove a booking rule or reopen a closure.
+  const issue=slots.find(s=>['book','closed'].includes(action(s)))||
+    slots.find(s=>action(s)!=='walk')
   return {ok:slots.length===length&&!issue,issue,target:issue||slots[0]}
 }
 function choices(){
@@ -476,7 +478,7 @@ function renderRoom(room,i){
   const text=target.refs.length===1?originals.get(target.refs[0]).text:why(reason(target))
   cite.append(link,el('p','',text))
   card.append(heading,table,cite)
-  return {card,ok}
+  return {card,ok,needsCheck:!outside&&state==='check'}
 }
 
 function review(){
@@ -573,20 +575,25 @@ function render(){
   const panels=board.rooms.map(renderRoom)
   $('boards').replaceChildren(...panels.map(r=>r.card))
   const good=board.rooms.filter((_,i)=>panels[i].ok)
+  const pending=board.rooms.filter((_,i)=>panels[i].needsCheck).map(r=>r.name)
   const options=good.length?[]:choices()
   $('alternatives').replaceChildren(...options.map(alternative))
   $('alternatives').hidden=!options.length
   $('alternatives').setAttribute('aria-label',zh('选择等长时段','Choose another slot of the same length'))
   $('back').hidden=!previous
   if(previous)$('back').replaceChildren(icon('arrow'),zh('返回原查询','Back to original time'))
-  $('summary').replaceChildren(icon('clock'),interval()+' · '+(outside?length+zh(' 小时',' hr'):zh('无需预约','No booking')))
+  $('summary').replaceChildren(icon('clock'),interval()+' · '+(outside||!good.length?length+zh(' 小时',' hr'):zh('无需预约','No booking')))
   $('result').textContent=outside?zh('超出时段表范围','Outside posted hours'):
     good.length?good.map(r=>r.name).join(' / '):zh('暂无匹配教室','No match')
   const other=options.length?zh('下方时段可连续自习 '+length+' 小时。','Choose another '+length+'-hour slot below.'):
-    zh('从所选日到周五，暂无连续 '+length+' 小时可直接去的教室。','No '+length+'-hour walk-in slot from this day through Friday.')
+    zh('到周五没有可直接去的等长时段。','No '+length+'-hour walk-in slot from this day through Friday.')
+  const reasonText=outside?zh('只列到 17:00。','The schedule ends at 17:00. '):
+    pending.length?zh('请向发布方核实'+pending.join('、')+' 的待确认时段。',
+      'Confirm the hours marked Check with the publisher for '+pending.join(' / ')+'. '):
+    zh('每间教室都有须预约或不开放的时段。','Every room is closed or requires booking for part of this time. ')
   $('exp').textContent=good.length?zh('连续 '+length+' 小时都可直接去。请先核对原文。',
     'All '+length+' selected hour'+(length===1?' is':'s are')+' walk-in. Check the notices below.'):
-    (outside?zh('只列到 17:00。','The schedule ends at 17:00. '):'')+other
+    reasonText+other
   setMode()
   review()
   if(options.length)$('printNote').append(zh('  等长备选 · ','  Alternatives · '),

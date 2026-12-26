@@ -72,7 +72,7 @@
           "stop": "stop",
           "promptTokens": 147,
           "completionTokens": 2,
-          "durationMs": 92
+          "durationMs": 300
         },
         {
           "prompt": "rights",
@@ -80,7 +80,7 @@
           "stop": "stop",
           "promptTokens": 106,
           "completionTokens": 2,
-          "durationMs": 84
+          "durationMs": 299
         }
       ],
       "action": "walk",
@@ -96,7 +96,7 @@
           "stop": "stop",
           "promptTokens": 149,
           "completionTokens": 2,
-          "durationMs": 62
+          "durationMs": 193
         },
         {
           "prompt": "rights",
@@ -104,7 +104,7 @@
           "stop": "stop",
           "promptTokens": 108,
           "completionTokens": 3,
-          "durationMs": 62
+          "durationMs": 199
         }
       ],
       "action": "check",
@@ -120,7 +120,7 @@
           "stop": "stop",
           "promptTokens": 146,
           "completionTokens": 2,
-          "durationMs": 59
+          "durationMs": 186
         },
         {
           "prompt": "rights",
@@ -128,7 +128,7 @@
           "stop": "stop",
           "promptTokens": 105,
           "completionTokens": 3,
-          "durationMs": 62
+          "durationMs": 196
         }
       ],
       "action": "book",
@@ -144,7 +144,7 @@
           "stop": "stop",
           "promptTokens": 150,
           "completionTokens": 2,
-          "durationMs": 60
+          "durationMs": 192
         },
         {
           "prompt": "rights",
@@ -152,7 +152,7 @@
           "stop": "stop",
           "promptTokens": 109,
           "completionTokens": 2,
-          "durationMs": 55
+          "durationMs": 175
         }
       ],
       "action": "check",
@@ -168,7 +168,7 @@
           "stop": "stop",
           "promptTokens": 150,
           "completionTokens": 2,
-          "durationMs": 59
+          "durationMs": 181
         },
         {
           "prompt": "rights",
@@ -176,7 +176,7 @@
           "stop": "stop",
           "promptTokens": 109,
           "completionTokens": 3,
-          "durationMs": 61
+          "durationMs": 191
         }
       ],
       "action": "closed",
@@ -192,7 +192,7 @@
           "stop": "stop",
           "promptTokens": 146,
           "completionTokens": 2,
-          "durationMs": 53
+          "durationMs": 185
         },
         {
           "prompt": "rights",
@@ -200,7 +200,7 @@
           "stop": "stop",
           "promptTokens": 105,
           "completionTokens": 2,
-          "durationMs": 69
+          "durationMs": 199
         }
       ],
       "action": "walk",
@@ -216,7 +216,7 @@
           "stop": "stop",
           "promptTokens": 148,
           "completionTokens": 2,
-          "durationMs": 54
+          "durationMs": 189
         },
         {
           "prompt": "rights",
@@ -224,7 +224,7 @@
           "stop": "stop",
           "promptTokens": 107,
           "completionTokens": 3,
-          "durationMs": 59
+          "durationMs": 188
         }
       ],
       "action": "book",
@@ -240,7 +240,7 @@
           "stop": "stop",
           "promptTokens": 146,
           "completionTokens": 2,
-          "durationMs": 53
+          "durationMs": 177
         },
         {
           "prompt": "rights",
@@ -248,7 +248,7 @@
           "stop": "stop",
           "promptTokens": 105,
           "completionTokens": 2,
-          "durationMs": 55
+          "durationMs": 177
         }
       ],
       "action": "walk",
@@ -264,7 +264,7 @@
           "stop": "stop",
           "promptTokens": 144,
           "completionTokens": 2,
-          "durationMs": 55
+          "durationMs": 158
         },
         {
           "prompt": "rights",
@@ -272,12 +272,12 @@
           "stop": "stop",
           "promptTokens": 103,
           "completionTokens": 3,
-          "durationMs": 59
+          "durationMs": 172
         }
       ],
       "action": "closed",
       "reason": "agreed"
     }
   ],
-  "startupMs": 3697
+  "startupMs": 3775
 }
