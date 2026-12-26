@@ -16,9 +16,20 @@ DAYS = "CDEFG"
 HOURS = range(9, 17)
 MAX_XML = 6_000_000
 NAMES = {"walk": "可直接去", "book": "须预约", "closed": "不开放", "check": "待确认"}
-KEYS = {"access": dict(zip("ABCD", ("walk", "book", "closed", "check"))),
-        "next-step": dict(zip("1234", ("check", "closed", "walk", "book")))}
-
+KEYS = {
+    "desk": {
+        "A": "closed",
+        "B": "walk",
+        "C": "check",
+        "D": "book"
+    },
+    "rights": {
+        "可用": "walk",
+        "需约": "book",
+        "不可用": "closed",
+        "未知": "check"
+    }
+}
 
 def read_part(zf, name):
     if zf.getinfo(name).file_size > MAX_XML:

@@ -4,7 +4,7 @@ import {withSpark,home,readJson,fileHash} from '../app/spark.mjs'
 import {prompts,interpret} from '../app/interpret.mjs'
 import {write} from '../app/probe.mjs'
 
-const extra=path.join(home,'evaluation/phrases.json')
+const extra=path.join(home,process.argv[3]==='extra'?'evaluation/extra.json':'evaluation/phrases.json')
 const entries=(await readJson(extra)).map(({id,phrase})=>({id,text:phrase}))
 const dir=path.resolve(process.argv[2] || 'runs/phrases-01')
 await fs.mkdir(path.dirname(dir),{recursive:true})
