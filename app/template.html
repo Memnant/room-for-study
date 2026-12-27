@@ -176,7 +176,7 @@ body[lang="en"] .cell{font-size:.74rem}
 @media(max-width:360px){.sub{display:none}h1{font-size:1.15rem}.cell{font-size:.72rem}.mode button{font-size:.8rem}.query label:first-child{flex:1.4}}
 @media (forced-colors:active){
 .cell{border:1px solid ButtonText}
-.cell.picked{border:3px solid Highlight}
+body[data-mode] .cell.picked{border:3px solid Highlight}
 .cell>*{visibility:visible!important}
 }
 @media print{
@@ -362,7 +362,7 @@ function open(title,sub,nodes){
   $('details').scrollTop=0
   $('dismiss').focus()
 }
-function evidence(room,slot){
+function evidence(room,slot,from='cell'){
   const a=action(slot)
   const banner=el('div','line')
   const swatch=el('span','swatch')
@@ -398,7 +398,12 @@ function evidence(room,slot){
       else edits.delete(ref)
       $('details').close()
       render()
-      $('b'+board.rooms.indexOf(room)+'-'+slot.cell).focus({preventScroll:true})
+      const i=board.rooms.indexOf(room)
+      const next=from==='review'?$('reviewTitle'):
+        from==='cite'?$('boards').children[i].querySelector('.cite button'):$('b'+i+'-'+slot.cell)
+      if(from==='review') next.tabIndex=-1
+      next.focus({preventScroll:true})
+      next.scrollIntoView({block:'nearest',inline:'nearest'})
     },'primary')
     apply.id='apply'
     group.append(sel,apply)
@@ -473,7 +478,7 @@ function renderRoom(room,i){
   table.append(cap,head,body)
   const cite=el('div','cite')
   const labelRef=target.cell+(target.refs.length?' → '+target.refs.map(x=>originals.get(x).cell).join('/'):'')
-  const link=button(labelRef,()=>evidence(room,target))
+  const link=button(labelRef,()=>evidence(room,target,'cite'))
   link.setAttribute('aria-label',room.name+' '+labelRef+zh('，查看原文',' open notice'))
   const text=target.refs.length===1?originals.get(target.refs[0]).text:why(reason(target))
   cite.append(link,el('p','',text))
@@ -499,12 +504,12 @@ function review(){
     const b=button(why(k),()=>{
       const first=items[0]
       if(items.length===1||items.every(({s})=>s.refs.length&&s.refs[0]===first.s.refs[0])) {
-        evidence(first.room,first.s)
+        evidence(first.room,first.s,'review')
         return
       }
       const list=el('div','details')
       for(const {room,s} of items){
-        list.append(button(room.name+' · '+s.cell+' · '+weekDay(s.day)+' '+notation(s),()=>evidence(room,s)))
+        list.append(button(room.name+' · '+s.cell+' · '+weekDay(s.day)+' '+notation(s),()=>evidence(room,s,'review')))
       }
       open(why(k),items.length+zh(' 格待核对',' cells to review'),[list])
     })
@@ -616,13 +621,18 @@ $('back').onclick=()=>{
 }
 $('print').onclick=()=>window.print()
 for(const b of document.querySelectorAll('#modes button')) b.onclick=()=>{mode=b.dataset.mode;setMode()}
-for (const id of ['day','hour','length']) $(id).onchange=()=>{
+function readQuery(){
+  const d=Number($('day').value),h=Number($('hour').value),n=Number($('length').value)
+  if(d===day&&h===hour&&n===length) return
   previous=null
-  day=Number($('day').value)
-  hour=Number($('hour').value)
-  length=Number($('length').value)
+  day=d
+  hour=h
+  length=n
   render()
 }
+for(const id of ['day','hour','length']) $(id).onchange=readQuery
+// A history traversal may restore form values without firing change.
+for(const event of ['pageshow','popstate']) window.addEventListener(event,()=>requestAnimationFrame(readQuery))
 render()
 </script>
 </body>

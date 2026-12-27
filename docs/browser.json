@@ -11,6 +11,12 @@
     "zh",
     "en"
   ],
+  "historyEvents": [
+    "pageshow",
+    "popstate"
+  ],
+  "focusAfterEdit": true,
+  "forcedColorModes": 4,
   "widths": [
     320,
     360,

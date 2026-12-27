@@ -47,6 +47,10 @@ The first two commands rerun the model. The final one scores the preserved evalu
 
 To exercise the web UI locally, use Playwright 1.62.1 and an installed Edge browser. Playwright is optional and unnecessary for normal use. The test opens only the saved page in an isolated offline context. Use a new output filename to keep earlier prints.
 
+To check browser history, open the tour and choose **Try it**. Select Tuesday at 11:00 for four hours. Go back to the tour, then forward to the board. Some browsers restore the controls, others reset them. In either case, compare the displayed interval with the controls. If Tuesday has been restored, the answer should still show no match with D11 in North and D10 in South. Manual rulings live only in the current page instance. A page kept in the back/forward cache can keep them. A new load starts from the original board.
+
+The [offline browser test](tests/browser.mjs) also reproduces a silent change to all three controls before each history event. It checks the updated result and both notices, keyboard focus after a manual review, and selected slots under forced colors in all four display modes.
+
 ```powershell
 npm install --no-save --package-lock=false --ignore-scripts playwright@1.62.1
 $env:BROWSER_CHANNEL = "msedge"

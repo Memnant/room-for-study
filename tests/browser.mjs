@@ -55,6 +55,11 @@ try{
   assert.match(await page.locator('#body').innerText(),/系里借去开会/)
   await page.selectOption('#override','closed')
   await page.click('#apply')
+  assert.equal(await page.evaluate(()=>document.activeElement.id),'reviewTitle')
+  assert.ok(await page.locator('#reviewTitle').evaluate(el=>{
+    const r=el.getBoundingClientRect()
+    return r.top>=0&&r.bottom<=innerHeight
+  }))
   assert.equal(await page.locator('.touched').count(),9)
   assert.equal(await page.locator('button.cell.check').count(),7)
   assert.equal(await page.locator('article').last().locator('.touched').count(),0)
@@ -95,6 +100,35 @@ try{
   }
   await page.goto(url)
   await page.reload()
+  // History can restore form controls without dispatching change. Recreate
+  // that ordering independent of a browser's back/forward cache policy.
+  for(const event of ['pageshow','popstate']){
+    await page.evaluate(async name=>{
+      const values=name==='pageshow' ? [1,11,4] : [2,14,2]
+      for(const [i,id] of ['day','hour','length'].entries())
+        document.getElementById(id).value=String(values[i])
+      window.dispatchEvent(new Event(name))
+      await new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done)))
+    },event)
+    if(event==='pageshow'){
+      assert.match(await page.locator('#summary').innerText(),/周二 11:00–15:00/)
+      assert.equal(await result(),'暂无匹配教室')
+      assert.equal(await page.locator('.picked').count(),8)
+      const cites=await page.locator('.cite button').allTextContents()
+      assert.deepEqual(cites.map(t=>t.split(' ')[0]),['D11','D10'])
+    }else{
+      assert.equal(await result(),'北楼 203')
+      assert.equal(await page.locator('.picked').count(),4)
+    }
+  }
+  await page.emulateMedia({forcedColors:'active'})
+  for(const mode of ['raw','gray','mono','words']){
+    await selectMode(mode)
+    const widths=await page.locator('.cell.picked').evaluateAll(nodes=>
+      nodes.map(n=>getComputedStyle(n).borderTopWidth))
+    assert.deepEqual(widths,['3px','3px','3px','3px'])
+  }
+  await page.emulateMedia({forcedColors:'none'})
   const sizes=[320,360,390,540,768,840,1024,1100,1340]
   for(const lang of ['zh','en']){
     if(lang==='en')await page.click('#language')
@@ -120,5 +154,6 @@ try{
   assert.deepEqual(requests,[])
   console.log(JSON.stringify({browser:br.version(),offline:true,cells:exported.length,queryChecks:queries.length,
     queryMismatchesAgainstSample:mismatch,manualReviewChanged:9,restored:true,keyboard:true,languages:['zh','en'],
+    historyEvents:['pageshow','popstate'],focusAfterEdit:true,forcedColorModes:4,
     widths:sizes,externalRequests:requests.length,pageErrors:errors.length,printPages:pages},null,2))
 }finally{await br.close()}

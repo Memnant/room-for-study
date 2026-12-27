@@ -28,7 +28,7 @@
               "stop": "stop",
               "promptTokens": 147,
               "completionTokens": 2,
-              "durationMs": 300
+              "durationMs": 91
             },
             {
               "prompt": "rights",
@@ -36,7 +36,7 @@
               "stop": "stop",
               "promptTokens": 106,
               "completionTokens": 2,
-              "durationMs": 299
+              "durationMs": 92
             }
           ],
           "action": "walk",
@@ -55,7 +55,7 @@
               "stop": "stop",
               "promptTokens": 149,
               "completionTokens": 2,
-              "durationMs": 193
+              "durationMs": 61
             },
             {
               "prompt": "rights",
@@ -63,7 +63,7 @@
               "stop": "stop",
               "promptTokens": 108,
               "completionTokens": 3,
-              "durationMs": 199
+              "durationMs": 62
             }
           ],
           "action": "check",
@@ -82,7 +82,7 @@
               "stop": "stop",
               "promptTokens": 146,
               "completionTokens": 2,
-              "durationMs": 186
+              "durationMs": 60
             },
             {
               "prompt": "rights",
@@ -90,7 +90,7 @@
               "stop": "stop",
               "promptTokens": 105,
               "completionTokens": 3,
-              "durationMs": 196
+              "durationMs": 65
             }
           ],
           "action": "book",
@@ -109,7 +109,7 @@
               "stop": "stop",
               "promptTokens": 150,
               "completionTokens": 2,
-              "durationMs": 192
+              "durationMs": 59
             },
             {
               "prompt": "rights",
@@ -117,7 +117,7 @@
               "stop": "stop",
               "promptTokens": 109,
               "completionTokens": 2,
-              "durationMs": 175
+              "durationMs": 58
             }
           ],
           "action": "check",
@@ -586,7 +586,7 @@
               "stop": "stop",
               "promptTokens": 150,
               "completionTokens": 2,
-              "durationMs": 181
+              "durationMs": 59
             },
             {
               "prompt": "rights",
@@ -594,7 +594,7 @@
               "stop": "stop",
               "promptTokens": 109,
               "completionTokens": 3,
-              "durationMs": 191
+              "durationMs": 58
             }
           ],
           "action": "closed",
@@ -613,7 +613,7 @@
               "stop": "stop",
               "promptTokens": 146,
               "completionTokens": 2,
-              "durationMs": 185
+              "durationMs": 57
             },
             {
               "prompt": "rights",
@@ -621,7 +621,7 @@
               "stop": "stop",
               "promptTokens": 105,
               "completionTokens": 2,
-              "durationMs": 199
+              "durationMs": 66
             }
           ],
           "action": "walk",
@@ -640,7 +640,7 @@
               "stop": "stop",
               "promptTokens": 148,
               "completionTokens": 2,
-              "durationMs": 189
+              "durationMs": 61
             },
             {
               "prompt": "rights",
@@ -648,7 +648,7 @@
               "stop": "stop",
               "promptTokens": 107,
               "completionTokens": 3,
-              "durationMs": 188
+              "durationMs": 58
             }
           ],
           "action": "book",
@@ -667,7 +667,7 @@
               "stop": "stop",
               "promptTokens": 146,
               "completionTokens": 2,
-              "durationMs": 177
+              "durationMs": 57
             },
             {
               "prompt": "rights",
@@ -675,7 +675,7 @@
               "stop": "stop",
               "promptTokens": 105,
               "completionTokens": 2,
-              "durationMs": 177
+              "durationMs": 55
             }
           ],
           "action": "walk",
@@ -694,7 +694,7 @@
               "stop": "stop",
               "promptTokens": 144,
               "completionTokens": 2,
-              "durationMs": 158
+              "durationMs": 62
             },
             {
               "prompt": "rights",
@@ -702,7 +702,7 @@
               "stop": "stop",
               "promptTokens": 103,
               "completionTokens": 3,
-              "durationMs": 172
+              "durationMs": 56
             }
           ],
           "action": "closed",

@@ -21,17 +21,17 @@
     },
     {
       "file": "trace.json",
-      "sha256": "b80a584790f60337d21daa0d6420b7215a08cd604cdd12cdd713bb718bbef1cf"
+      "sha256": "5de4b12ba7e76afda43d130b36939ffbdad75d4ea3cb4d4a337d9097797ef196"
     },
     {
       "file": "template.html",
-      "sha256": "e59bac0c18a2fda032c6ac15ca7686bda2b6483734407686760ac636bce69f91"
+      "sha256": "1113edfb108675831044af074939a7252a4889639acde06e377ec8cc69baeb25"
     }
   ],
   "outputs": [
     {
       "file": "rooms.json",
-      "sha256": "423c64f6b8d1bcac2c30906a694ccfe8bf1b552add3b004206d0f26adb6a7547"
+      "sha256": "87c84f9c335c76bc712d4c01f2edf4a349d437c678fc0472c421ec5b1d18da01"
     },
     {
       "file": "schedule.md",
@@ -39,7 +39,7 @@
     },
     {
       "file": "index.html",
-      "sha256": "2a7fa252e71ebad38aa98404ceb61274fbdb3c84fcadaa50136470570d6f4f39"
+      "sha256": "c374bc2c2d7f7637c3facd1298ba51c306860cb3127afecb319fddf8cb3fbb43"
     }
   ],
   "executor": [
